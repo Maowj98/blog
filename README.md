@@ -1,0 +1,166 @@
+<div align="center">
+
+# 🚀 后端与前端技术笔记 · Dev Knowledge Notes
+
+**从零散记录到完整知识体系 —— Java / Python / Go / Vue 四语言技术博客**
+
+[Hugo](https://gohugo.io) · [GitHub Pages](https://pages.github.com) · 自建主题 devnote · 零外部依赖 · 国内秒开
+
+[![Live](https://img.shields.io/badge/🌐_在线阅读-maowj98.github.io%2Fblog-6d5cff?style=for-the-badge)](https://maowj98.github.io/blog/)
+![Hugo](https://img.shields.io/badge/Hugo-v0.170-ff4088?style=for-the-badge&logo=hugo&logoColor=white)
+![Articles](https://img.shields.io/badge/文章-24%20篇-0ea5e9?style=for-the-badge)
+![Pages](https://img.shields.io/badge/GitHub_Pages-自动部署-181717?style=for-the-badge&logo=github&logoColor=white)
+
+[**中文**](#-项目介绍中文) · [**English**](#-overview-english)
+
+</div>
+
+---
+
+<a id="-项目介绍中文"></a>
+## 📖 项目介绍（中文）
+
+这是一个基于 **Hugo** 静态框架 + **GitHub Pages** 托管的**个人技术知识库**，收录 **24 篇**成体系的技术笔记。内容不是零散的技巧堆砌，而是按「**语言 → 框架**」两级结构组织的完整学习路线，尤其侧重 **Java 后端源码解析**与**高并发实战**。
+
+> 🔗 **在线阅读地址：** https://maowj98.github.io/blog/
+
+### 🗺️ 知识体系总览
+
+| 语言 | 方向 | 篇数 | 核心内容 | 直达 |
+|:---:|:---|:---:|:---|:---|
+| ☕ **Java** | Spring 源码 | 6 | IoC 启动、Bean 生命周期、循环依赖三级缓存、AOP、事务传播 | [进入](https://maowj98.github.io/blog/java/spring/) |
+| ☕ **Java** | Spring Boot 源码 | 6 | run 启动全流程、自动装配、自定义 Starter、内嵌 Tomcat、配置绑定 | [进入](https://maowj98.github.io/blog/java/springboot/) |
+| ☕ **Java** | Spring Cloud 高并发 | 6 | Gateway 调优、Nacos 容量、Feign 超时、Sentinel 限流、秒杀端到端 | [进入](https://maowj98.github.io/blog/java/springcloud/) |
+| 🐍 **Python** | Django / Flask | 2 | MTV 架构 + ORM + DRF；蓝图 + 请求上下文 + SQLAlchemy | [进入](https://maowj98.github.io/blog/python/) |
+| 🐹 **Go** | Gin / Echo | 2 | 路由/中间件/绑定校验；Handler 返 error 设计与双框架对比选型 | [进入](https://maowj98.github.io/blog/golang/) |
+| 🖖 **Vue** | Vue 3 核心 / 工程化 | 2 | Proxy 响应式 + 组合式 API；Router 权限 + Pinia + Vite | [进入](https://maowj98.github.io/blog/vue/) |
+
+**合计 24 篇**，其中 **Java 专栏 18 篇**为主线深度内容（源码解析 × 12 + 高并发实战 × 6）。
+
+### ☕ Java 主线一：Spring / Spring Boot 源码解析（12 篇）
+
+用「系列编号」串成可直接跟读的源码主线，每篇都从**方法调用链**层面讲透，而非停留在 API 用法。
+
+- **Spring 源码三部曲 + 专题**
+  1. `refresh()` 十二步 —— 容器启动骨架
+  2. Bean 生命周期三部曲与扩展点全景（`doCreateBean`）
+  3. 循环依赖与**三级缓存的必然性**（`getEarlyBeanReference` 与 AOP 的关系）
+  4. AOP 代理的创建与方法拦截链路（JDK vs CGLIB 选择逻辑）
+  5. `@Transactional` 实现链路与 7 种**传播行为**源码 + 失效清单
+  6. Spring 核心：IoC / DI / AOP 概念打底篇
+
+- **Spring Boot 源码五部曲**
+  1. `SpringApplication.run` 启动全流程
+  2. 自动装配机制：从注解到生效（含 2.7→3.x `imports` 迁移坑）
+  3. 自定义 Starter 的完整工程实践（rate-limit-starter 示例）
+  4. 内嵌 Tomcat 是如何被启动的（`onRefresh()` 时序 + 优雅停机）
+  5. 配置绑定 `Binder` 与 `@ConfigurationProperties`（松散绑定/绑定三策略）
+
+### ☕ Java 主线二：Spring Cloud 高并发实战（6 篇）
+
+以 **Spring Cloud Alibaba** 为主线，按流量进入的顺序组织，收官篇把所有组件串成一套经受过双十一级流量检验的参考架构。
+
+1. 微服务整体架构打底（Nacos / OpenFeign / Gateway / Sentinel）
+2. **Gateway 网关层**的并发架构与调优（Reactor 线程模型、10 万 QPS 分层）
+3. **Nacos** 注册配置中心的容量与稳定性（AP/CP 选型、推送风暴、长轮询优化）
+4. **OpenFeign** 调用层的超时预算、连接复用与重试放大效应
+5. **Sentinel** 限流熔断的工业级配置（滑动窗口、热点参数、系统自适应保护）
+6. **秒杀系统端到端设计** —— 流量洪峰到最终一致（缓存三件套、库存扣减、MQ 异步化、超卖防治）
+
+### 🛠️ 技术栈与特性
+
+- **框架**：Hugo v0.170 extended（Go 编写，构建 < 100ms）
+- **主题**：自建 `devnote` 主题（玻璃拟态 + 霓虹渐变 + 动画时间轴），**零 CDN 依赖**
+- **功能**：🌓 深色/浅色模式、🔍 离线全文搜索、📑 文章目录 TOC + 滚动高亮、📊 阅读进度条、📋 代码一键复制、🗓️ 归档时间轴（按时间/按体系双视图）、🏷️ 标签/分类、📡 RSS、🔗 旧链接 aliases 重定向
+- **部署**：GitHub Pages（`gh-pages` 分支），`deploy.sh` 一键发布
+
+### 📁 目录结构
+
+```
+hugo-blog/
+├── hugo.toml                 # 站点配置（baseURL / 菜单 / taxonomy / 高亮）
+├── deploy.sh                 # 一键构建 + 发布脚本
+├── content/                  # 内容（语言 → 框架 两级结构）
+│   ├── java/
+│   │   ├── spring/           # Spring 源码解析 ×6
+│   │   ├── springboot/       # Spring Boot 源码解析 ×6
+│   │   └── springcloud/      # Spring Cloud 高并发实战 ×6
+│   ├── python/{django,flask} # Python 框架 ×2
+│   ├── golang/{gin,echo}     # Go 框架 ×2
+│   ├── vue/{core,engineering}# Vue 3 ×2
+│   ├── about/  archives/     # 关于 / 归档
+├── themes/devnote/           # 自建主题（layouts / assets）
+├── layouts/                  # 站点级模板覆盖（archives / index.json）
+└── .github/workflows/        # GitHub Actions
+```
+
+---
+
+<a id="-overview-english"></a>
+## 🌍 Overview (English)
+
+A **personal technical knowledge base** built with **Hugo** and hosted on **GitHub Pages**, containing **24 structured articles**. The content is organized as a learning path by *language → framework* rather than scattered tips, with a strong focus on **Java backend source-code analysis** and **high-concurrency practice**.
+
+> 🔗 **Live site:** https://maowj98.github.io/blog/
+
+### 🗺️ Knowledge Map
+
+| Stack | Track | # | Highlights | Link |
+|:---:|:---|:---:|:---|:---|
+| ☕ **Java** | Spring internals | 6 | IoC bootstrap, Bean lifecycle, circular dependency (3-level cache), AOP, transaction propagation | [open](https://maowj98.github.io/blog/java/spring/) |
+| ☕ **Java** | Spring Boot internals | 6 | `run()` flow, auto-configuration, custom starter, embedded Tomcat, config binding | [open](https://maowj98.github.io/blog/java/springboot/) |
+| ☕ **Java** | Spring Cloud @ scale | 6 | Gateway tuning, Nacos capacity, Feign timeouts, Sentinel circuit-breaking, flash-sale design | [open](https://maowj98.github.io/blog/java/springcloud/) |
+| 🐍 **Python** | Django / Flask | 2 | MTV + ORM + DRF; blueprints + request context + SQLAlchemy | [open](https://maowj98.github.io/blog/python/) |
+| 🐹 **Go** | Gin / Echo | 2 | routing/middleware/binding; error-return design & framework comparison | [open](https://maowj98.github.io/blog/golang/) |
+| 🖖 **Vue** | Vue 3 core / tooling | 2 | Proxy reactivity + Composition API; Router auth + Pinia + Vite | [open](https://maowj98.github.io/blog/vue/) |
+
+**24 articles total**, of which **18 are the Java track** — the flagship deep-dive content (12 source-code + 6 high-concurrency).
+
+### ☕ Java Track 1: Spring / Spring Boot Internals (12)
+
+Numbered series you can follow in order — each article explains the **method call chain**, not just API usage.
+
+- **Spring**: `refresh()` 12 steps · Bean lifecycle & extension points · circular dependency & the necessity of the 3-level cache · AOP proxy creation & interception chain · `@Transactional` propagation & failure cases · IoC/DI/AOP fundamentals
+- **Spring Boot**: `SpringApplication.run` full flow · auto-configuration from annotation to effect (incl. 2.7→3.x `imports` migration) · building a production custom starter · how embedded Tomcat boots · `Binder` & `@ConfigurationProperties`
+
+### ☕ Java Track 2: Spring Cloud High-Concurrency in Practice (6)
+
+Centered on **Spring Cloud Alibaba**, ordered by how traffic flows in. The finale stitches every component into a reference architecture battle-tested at Double-11 traffic scale.
+
+1. Microservice architecture overview (Nacos / OpenFeign / Gateway / Sentinel)
+2. **Gateway** concurrency architecture & tuning (Reactor model, 100K QPS layering)
+3. **Nacos** registry/config center capacity & stability (AP/CP, push storms, long-polling)
+4. **OpenFeign** timeout budget, connection reuse, retry amplification
+5. **Sentinel** industrial-grade flow control (sliding window, hotspot params, adaptive protect)
+6. **End-to-end flash-sale system** — traffic spike to eventual consistency (cache trio, stock deduction, MQ async, oversell prevention)
+
+### 🛠️ Tech Stack & Features
+
+- **Framework**: Hugo v0.170 extended (built in < 100ms)
+- **Theme**: custom `devnote` (glassmorphism + neon gradients + animated timeline), **zero CDN dependency**
+- **Features**: 🌓 dark/light mode · 🔍 offline full-text search · 📑 sticky TOC with scroll-spy · 📊 reading progress · 📋 one-click code copy · 🗓️ dual-view archive timeline · 🏷️ tags/categories · 📡 RSS · 🔗 legacy-link redirects via aliases
+- **Deploy**: GitHub Pages (`gh-pages` branch) via one-click `deploy.sh`
+
+### 🚀 Local Development
+
+```bash
+# 安装 Hugo (macOS) / Install Hugo
+brew install hugo
+
+# 本地预览 / Local preview
+cd hugo-blog && hugo server -D
+
+# 一键发布 / One-click publish
+./deploy.sh
+```
+
+---
+
+<div align="center">
+
+**如果这个项目对你有帮助，欢迎点亮一颗 ⭐ Star！**
+**If you find it useful, a ⭐ Star is greatly appreciated!**
+
+Made with Hugo · Hosted on GitHub Pages · © 2026 Maowj98
+
+</div>
