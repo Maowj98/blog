@@ -1,0 +1,11 @@
+[
+{{- range $i, $p := where .Site.RegularPages "Type" "posts" -}}{{ if $i }},{{ end }}
+{
+  "uri": {{ $p.RelPermalink | jsonify }},
+  "title": {{ $p.Title | jsonify }},
+  "tags": {{ $p.Params.tags | default slice | jsonify }},
+  "summary": {{ $p.Description | jsonify }},
+  "text": {{ $p.Plain | jsonify }}
+}
+{{- end -}}
+]

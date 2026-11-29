@@ -1,0 +1,7 @@
+name = 'devnote'
+license = 'MIT'
+description = '轻量中文技术博客主题：卡片列表、目录侧栏、离线搜索、深色模式，零外部依赖。'
+min_version = '0.120.0'
+
+[author]
+  name = 'devnote'

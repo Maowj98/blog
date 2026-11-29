@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="{{ .Site.Language.Locale | default "zh-CN" }}" data-base="{{ "/" | relURL }}">
+{{- partial "head.html" . -}}
+<body>
+{{- partial "header.html" . -}}
+<main class="container">
+{{- block "main" . }}{{- end }}
+</main>
+{{- partial "footer.html" . -}}
+{{- $js := resources.Get "js/main.js" | minify | fingerprint -}}
+<script src="{{ $js.RelPermalink }}" defer></script>
+</body>
+</html>

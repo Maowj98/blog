@@ -1,0 +1,11 @@
+{{ define "main" }}
+<section class="term-page">
+<h1>{{ .Title }}{{ if eq .Kind "term" }}<small>{{ len .Pages }} 篇</small>{{ end }}</h1>
+{{ with .Content }}<div class="term-intro">{{ . }}</div>{{ end }}
+<div class="post-list">
+{{ range .Pages.ByDate.Reverse }}
+{{ partial "card.html" . }}
+{{ end }}
+</div>
+</section>
+{{ end }}

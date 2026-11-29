@@ -1,0 +1,29 @@
+{{ define "main" }}
+<div class="post-layout">
+<article class="post-article">
+<header class="post-header">
+<div class="card-meta">
+{{ range .GetTerms "categories" }}<a class="badge badge-{{ .Slug }}" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+{{ if .Site.Params.showReadingTime }}<span>{{ .ReadingTime }} 分钟读完</span>{{ end }}
+</div>
+<h1>{{ .Title }}</h1>
+{{ with .Description }}<p class="post-desc">{{ . }}</p>{{ end }}
+{{ with .GetTerms "tags" }}<div class="card-tags">{{ range . }}<a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}</div>{{ end }}
+</header>
+<div class="post-body">
+{{ .Content }}
+</div>
+<nav class="post-nav">
+{{ with .PrevInSection }}<a class="prev" href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}
+{{ with .NextInSection }}<a class="next" href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
+</nav>
+</article>
+{{ if and .Site.Params.showToc .TableOfContents }}
+<aside class="post-toc">
+<h2>目录</h2>
+{{ .TableOfContents }}
+</aside>
+{{ end }}
+</div>
+{{ end }}

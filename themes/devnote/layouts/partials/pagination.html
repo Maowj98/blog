@@ -1,0 +1,7 @@
+{{ if or (.HasPrev) (.HasNext) }}
+<nav class="pagination">
+{{ if .HasPrev }}<a href="{{ .Prev.URL }}">← 上一页</a>{{ end }}
+<span>{{ .PageNumber }} / {{ .TotalPages }}</span>
+{{ if .HasNext }}<a href="{{ .Next.URL }}">下一页 →</a>{{ end }}
+</nav>
+{{ end }}

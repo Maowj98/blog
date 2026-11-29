@@ -1,0 +1,12 @@
+{{ $cat := .GetTerms "categories" }}
+{{ $tags := .GetTerms "tags" }}
+<article class="post-card">
+<div class="card-meta">
+{{ range $cat }}<a class="badge badge-{{ .LinkTitle | anchorize }}" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+{{ if $.Site.Params.showReadingTime }}<span>{{ .ReadingTime }} 分钟</span>{{ end }}
+</div>
+<h3 class="card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+<p class="card-desc">{{ .Description | default (plainify .Summary) | truncate 120 }}</p>
+{{ with $tags }}<div class="card-tags">{{ range . }}<a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}</div>{{ end }}
+</article>

@@ -1,0 +1,16 @@
+{{ define "main" }}
+<section class="term-page">
+<h1>归档 <small>{{ len .Site.RegularPages }} 篇</small></h1>
+{{ range .Site.RegularPages.GroupByDate "2006" }}
+<h2 class="archive-year">{{ .Key }}</h2>
+<ul class="archive-list">
+{{ range .Pages.ByDate.Reverse }}
+<li>
+<time>{{ .Date.Format "01-02" }}</time>
+<a href="{{ .RelPermalink }}">{{ .Title }}</a>
+</li>
+{{ end }}
+</ul>
+{{ end }}
+</section>
+{{ end }}

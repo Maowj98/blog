@@ -1,0 +1,80 @@
+baseURL = 'https://YOUR_GITHUB_USERNAME.github.io/'
+locale = 'zh-CN'
+defaultContentLanguage = 'zh-cn'
+title = '后端与前端技术笔记'
+theme = 'devnote'
+enableRobotsTXT = true
+hasCJKLanguage = true
+timeZone = 'Asia/Shanghai'
+
+[pagination]
+  pagerSize = 8
+
+[params]
+  author = '博主'
+  description = 'Java / Python / Go / Vue 技术知识体系笔记'
+  since = 2026
+  showReadingTime = true
+  showToc = true
+  keywords = 'Java,Spring,SpringBoot,SpringCloud,Python,Django,Flask,Golang,Gin,Echo,Vue'
+
+[[menus.main]]
+  name = '首页'
+  url = '/'
+  weight = 1
+
+[[menus.main]]
+  name = '技术体系'
+  url = '/categories/'
+  weight = 2
+
+[[menus.main]]
+  name = '标签'
+  url = '/tags/'
+  weight = 3
+
+[[menus.main]]
+  name = '归档'
+  url = '/archives/'
+  weight = 4
+
+[[menus.main]]
+  name = '关于'
+  url = '/about/'
+  weight = 5
+
+[taxonomies]
+  category = 'categories'
+  tag = 'tags'
+
+[markup]
+  [markup.highlight]
+    codeFences = true
+    guessSyntax = true
+    lineNos = false
+    noClasses = true
+    style = 'github-dark'
+    tabWidth = 4
+  [markup.goldmark.renderer]
+    unsafe = true
+  [markup.tableOfContents]
+    endLevel = 3
+    ordered = false
+    startLevel = 2
+
+[outputs]
+  home = ['HTML', 'RSS', 'JSON']
+
+[related]
+  threshold = 80
+  includeNewer = true
+  toLower = false
+  [[related.indices]]
+    name = 'categories'
+    weight = 100
+  [[related.indices]]
+    name = 'tags'
+    weight = 80
+
+[security.funcs]
+  getenv = ['^HUGO_', '^CI$']
