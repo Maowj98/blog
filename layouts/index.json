@@ -1,8 +1,12 @@
+{{- $sections := .Site.Params.knowledgeSections | default (slice "java" "python" "golang" "vue") -}}
+{{- $pages := where .Site.RegularPages "Section" "in" $sections -}}
 [
-{{- range $i, $p := where .Site.RegularPages "Type" "posts" -}}{{ if $i }},{{ end }}
+{{- range $i, $p := $pages -}}{{ if $i }},{{ end }}
 {
   "uri": {{ $p.RelPermalink | jsonify }},
   "title": {{ $p.Title | jsonify }},
+  "section": {{ $p.Section | jsonify }},
+  "path": {{ $p.Parent.LinkTitle | jsonify }},
   "tags": {{ $p.Params.tags | default slice | jsonify }},
   "summary": {{ $p.Description | jsonify }},
   "text": {{ $p.Plain | jsonify }}

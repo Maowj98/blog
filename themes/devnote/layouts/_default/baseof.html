@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ .Site.Language.Locale | default "zh-CN" }}" data-base="{{ "/" | relURL }}">
+<html lang="{{ .Site.Language.Locale | default "zh-CN" }}" data-base="{{ .Site.Home.RelPermalink }}">
 {{- partial "head.html" . -}}
 <body>
 {{- partial "header.html" . -}}

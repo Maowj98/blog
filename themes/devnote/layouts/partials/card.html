@@ -1,8 +1,12 @@
-{{ $cat := .GetTerms "categories" }}
 {{ $tags := .GetTerms "tags" }}
+{{ $root := .FirstSection }}
 <article class="post-card">
 <div class="card-meta">
-{{ range $cat }}<a class="badge badge-{{ .LinkTitle | anchorize }}" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+{{ with $root }}<a class="badge badge-{{ .Title | anchorize }}" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
+{{/* 二级体系路径：Java / Spring Boot */}}
+{{ if and $root (not (eq .Parent $root)) }}
+{{ with .Parent }}{{ if and (not .IsHome) (ne .Kind "taxonomy") }}<a class="crumb-sub" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}{{ end }}
+{{ end }}
 <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
 {{ if $.Site.Params.showReadingTime }}<span>{{ .ReadingTime }} 分钟</span>{{ end }}
 </div>

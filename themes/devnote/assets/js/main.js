@@ -30,11 +30,12 @@
     loadIndex().then(function (docs) {
       var terms = q.toLowerCase().split(/\s+/).filter(Boolean);
       var hits = docs.map(function (doc) {
-        var hay = ((doc.title || '') + ' ' + (doc.tags || []).join(' ') + ' ' + (doc.text || '')).toLowerCase();
+        var hay = ((doc.title || '') + ' ' + (doc.tags || []).join(' ') + ' ' + (doc.section || '') + ' ' + (doc.path || '') + ' ' + (doc.text || '')).toLowerCase();
         var score = 0;
         terms.forEach(function (t) {
           if ((doc.title || '').toLowerCase().indexOf(t) >= 0) score += 10;
           if ((doc.tags || []).join(' ').toLowerCase().indexOf(t) >= 0) score += 5;
+          if (((doc.section || '') + ' ' + (doc.path || '')).toLowerCase().indexOf(t) >= 0) score += 6;
           if (hay.indexOf(t) >= 0) score += 1;
         });
         return { doc: doc, score: score };
@@ -43,7 +44,11 @@
         .slice(0, 10);
       if (!hits.length) { results.innerHTML = '<div class="search-empty">没有找到匹配的文章：' + esc(q) + '</div>'; return; }
       results.innerHTML = hits.map(function (h) {
-        return '<a href="' + h.doc.uri + '"><div class="hit-title">' + esc(h.doc.title) + '</div><div class="hit-desc">' + esc(h.doc.summary || '') + '</div></a>';
+        var crumb = '';
+        if (h.doc.section || h.doc.path) {
+          crumb = '<div class="hit-crumb">' + esc(h.doc.section || '') + (h.doc.path ? ' / ' + esc(h.doc.path) : '') + '</div>';
+        }
+        return '<a href="' + h.doc.uri + '">' + crumb + '<div class="hit-title">' + esc(h.doc.title) + '</div><div class="hit-desc">' + esc(h.doc.summary || '') + '</div></a>';
       }).join('');
     });
   }

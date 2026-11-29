@@ -1,8 +1,28 @@
 {{ define "main" }}
+{{ $sections := .Site.Params.knowledgeSections | default (slice "java" "python" "golang" "vue") }}
+{{ $all := where .Site.RegularPages "Section" "in" $sections }}
 <section class="term-page">
-<h1>归档 <small>{{ len .Site.RegularPages }} 篇</small></h1>
-{{ range .Site.RegularPages.GroupByDate "2006" }}
-<h2 class="archive-year">{{ .Key }}</h2>
+<h1>归档 <small>{{ len $all }} 篇</small></h1>
+{{ range $sections }}
+{{ with $.Site.GetPage (printf "/%s" .) }}
+<h2 class="archive-section"><a class="badge badge-{{ .Title | anchorize }}" href="{{ .RelPermalink }}">{{ .Title }}</a><small>{{ len .RegularPagesRecursive }} 篇</small></h2>
+{{ range .Sections.ByWeight }}
+<h3 class="group-sub">{{ .LinkTitle }}</h3>
+<ul class="archive-list">
+{{ range .RegularPages.ByWeight }}
+<li>
+<a href="{{ .RelPermalink }}">{{ .Title }}</a>
+<time>{{ .Date.Format "2006-01-02" }}</time>
+</li>
+{{ end }}
+</ul>
+{{ end }}
+{{ end }}
+{{ end }}
+
+<h2 class="archive-section"><small>按时间</small></h2>
+{{ range $all.GroupByDate "2006" }}
+<h3 class="archive-year">{{ .Key }}</h3>
 <ul class="archive-list">
 {{ range .Pages.ByDate.Reverse }}
 <li>

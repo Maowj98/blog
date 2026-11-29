@@ -17,6 +17,8 @@ timeZone = 'Asia/Shanghai'
   showReadingTime = true
   showToc = true
   keywords = 'Java,Spring,SpringBoot,SpringCloud,Python,Django,Flask,Golang,Gin,Echo,Vue'
+  # 知识体系的顶层目录（同时也是首页/归档/搜索的取材范围）
+  knowledgeSections = ['java', 'python', 'golang', 'vue']
 
 [[menus.main]]
   name = '首页'
@@ -24,24 +26,39 @@ timeZone = 'Asia/Shanghai'
   weight = 1
 
 [[menus.main]]
-  name = '技术体系'
-  url = '/categories/'
+  name = 'Java'
+  url = '/java/'
   weight = 2
+
+[[menus.main]]
+  name = 'Python'
+  url = '/python/'
+  weight = 3
+
+[[menus.main]]
+  name = 'Go'
+  url = '/golang/'
+  weight = 4
+
+[[menus.main]]
+  name = 'Vue'
+  url = '/vue/'
+  weight = 5
 
 [[menus.main]]
   name = '标签'
   url = '/tags/'
-  weight = 3
+  weight = 6
 
 [[menus.main]]
   name = '归档'
   url = '/archives/'
-  weight = 4
+  weight = 7
 
 [[menus.main]]
   name = '关于'
   url = '/about/'
-  weight = 5
+  weight = 8
 
 [taxonomies]
   category = 'categories'

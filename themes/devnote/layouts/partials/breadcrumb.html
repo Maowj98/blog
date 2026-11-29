@@ -1,0 +1,14 @@
+{{/* 面包屑：只显示祖先链（首页 → 语言 → 框架），当前页由调用方的 h1 呈现 */}}
+{{- $ancestors := .Ancestors.Reverse -}}
+{{- $crumbs := slice -}}
+{{- range $ancestors -}}
+{{- if not (eq .Kind "home") -}}
+{{- $crumbs = $crumbs | append . -}}
+{{- end -}}
+{{- end -}}
+{{- if $crumbs -}}
+<nav class="crumbs" aria-label="面包屑">
+<a href="{{ .Site.Home.RelPermalink }}">首页</a>
+{{- range $crumbs }}<span class="crumb-sep">/</span><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end -}}
+</nav>
+{{- end -}}

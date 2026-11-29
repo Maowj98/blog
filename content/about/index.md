@@ -1,9 +1,7 @@
 ---
 title: 关于本站
 date: 2026-11-29 14:00:00
-description: 基于 Hugo + GitHub Pages 的技術笔记站点
-menu: main
-weight: 6
+description: 基于 Hugo + GitHub Pages 的技术笔记站点
 ---
 
 ## 关于这个博客

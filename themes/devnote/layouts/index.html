@@ -1,18 +1,41 @@
 {{ define "main" }}
+{{ $sections := .Site.Params.knowledgeSections | default (slice "java" "python" "golang" "vue") }}
+{{ $all := where .Site.RegularPages "Section" "in" $sections }}
 <section class="hero">
 <h1>{{ .Site.Title }}</h1>
 <p>{{ .Site.Params.description }}</p>
 <div class="hero-cats">
-{{ range .Site.Taxonomies.categories.ByCount }}
-<a class="badge badge-{{ .Page.Title | anchorize }}" href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <small>{{ .Count }}</small></a>
+{{ range $sections }}
+{{ with $.Site.GetPage (printf "/%s" .) }}
+<a class="badge badge-{{ .Title | anchorize }}" href="{{ .RelPermalink }}">{{ .Title }} <small>{{ len .RegularPagesRecursive }}</small></a>
+{{ end }}
 {{ end }}
 </div>
 </section>
-<section class="post-list">
-{{ $paginator := .Paginate (where .Site.RegularPages "Type" "posts") }}
-{{ range $paginator.Pages }}
+
+<section class="sys-grid">
+{{ range $sections }}
+{{ with $.Site.GetPage (printf "/%s" .) }}
+<article class="sys-card">
+<h2><a class="badge badge-{{ .Title | anchorize }}" href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+{{ with .Description }}<p class="sys-desc">{{ . }}</p>{{ end }}
+<ul class="sys-subs">
+{{ range .Pages.ByWeight }}
+<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a><small>{{ if .IsPage }}1{{ else }}{{ len .RegularPagesRecursive }}{{ end }} 篇</small></li>
+{{ end }}
+</ul>
+</article>
+{{ end }}
+{{ end }}
+</section>
+
+<section class="recent">
+<h2 class="sec-title">最近更新</h2>
+<div class="post-list">
+{{ range (first 6 $all.ByDate.Reverse) }}
 {{ partial "card.html" . }}
 {{ end }}
-{{ partial "pagination.html" $paginator }}
+</div>
+<p class="more-link"><a href="{{ "archives/" | relURL }}">查看全部 {{ len $all }} 篇 →</a></p>
 </section>
 {{ end }}

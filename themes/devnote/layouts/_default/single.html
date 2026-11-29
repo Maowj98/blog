@@ -1,9 +1,10 @@
 {{ define "main" }}
+{{ partial "breadcrumb.html" . }}
 <div class="post-layout">
 <article class="post-article">
 <header class="post-header">
 <div class="card-meta">
-{{ range .GetTerms "categories" }}<a class="badge badge-{{ .Slug }}" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+{{ with .FirstSection }}<a class="badge badge-{{ .Title | anchorize }}" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
 <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
 {{ if .Site.Params.showReadingTime }}<span>{{ .ReadingTime }} 分钟读完</span>{{ end }}
 </div>
@@ -18,6 +19,7 @@
 {{ with .PrevInSection }}<a class="prev" href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}
 {{ with .NextInSection }}<a class="next" href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
 </nav>
+{{ with .Parent }}{{ if not .IsHome }}<p class="post-back"><a href="{{ .RelPermalink }}">↑ 返回 {{ .LinkTitle }}</a></p>{{ end }}{{ end }}
 </article>
 {{ if and .Site.Params.showToc .TableOfContents }}
 <aside class="post-toc">

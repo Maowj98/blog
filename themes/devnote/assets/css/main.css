@@ -41,6 +41,7 @@ html[data-theme=dark] .i-moon{display:block}
 .search-results a{display:block;padding:10px 12px;border-radius:8px;color:var(--text)}
 .search-results a:hover{text-decoration:none;background:var(--accent-soft)}
 .search-results .hit-title{font-weight:600}
+.search-results .hit-crumb{font-size:12px;color:var(--faint);margin-bottom:2px}
 .search-results .hit-desc{font-size:13px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 .search-empty{padding:10px 12px;color:var(--faint)}
 
@@ -55,7 +56,51 @@ html[data-theme=dark] .i-moon{display:block}
 .badge-java{color:var(--java);background:var(--java-bg)}
 .badge-python{color:var(--python);background:var(--python-bg)}
 .badge-go{color:var(--go);background:var(--go-bg)}
+.badge-golang{color:var(--go);background:var(--go-bg)}
 .badge-vue{color:var(--vue);background:var(--vue-bg)}
+
+/* ---- 知识体系导航（首页） ---- */
+.sys-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;padding:24px 0 8px}
+.sys-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow)}
+.sys-card h2{margin:0 0 8px;font-size:16px}
+.sys-desc{margin:0 0 12px;color:var(--muted);font-size:14px;line-height:1.6}
+.sys-subs{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.sys-subs li{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sys-subs a{font-size:15px;color:var(--text)}
+.sys-subs a:hover{color:var(--accent)}
+.sys-subs small{color:var(--faint);font-size:12px;white-space:nowrap}
+
+.sec-title{margin:24px 0 0;font-size:20px}
+.recent .post-list{padding-top:16px}
+.more-link{padding:0 0 28px;margin:0}
+
+/* ---- section 分组页（语言/框架层） ---- */
+.group{margin:24px 0 0}
+.group-title{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-size:18px}
+.group-title a{color:var(--text)}
+.group-title a:hover{color:var(--accent)}
+.group-title small{color:var(--faint);font-size:13px;font-weight:400}
+.group-desc{margin:0 0 10px;color:var(--muted);font-size:14px}
+.group-sub{margin:18px 0 8px;font-size:15px;color:var(--muted);font-weight:600}
+.group-sub a{color:var(--muted)}
+.group-sub a:hover{color:var(--accent)}
+.group-list{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.group-list li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px dashed var(--border)}
+.group-list a{color:var(--text);font-size:15px}
+.group-list a:hover{color:var(--accent)}
+
+/* ---- 面包屑与返回 ---- */
+.crumbs{padding:20px 0 0;font-size:13px;color:var(--faint)}
+.crumbs a{color:var(--muted)}
+.crumbs a:hover{color:var(--accent)}
+.crumb-sep{margin:0 6px;opacity:.6}
+.crumb-sub{font-size:13px;color:var(--muted);background:var(--bg);border:1px solid var(--border);padding:1px 8px;border-radius:999px}
+.crumb-sub:hover{text-decoration:none;color:var(--accent);border-color:var(--accent)}
+.post-back{margin:20px 0 0;font-size:14px}
+
+/* ---- 归档分区标题 ---- */
+.archive-section{display:flex;align-items:center;gap:10px;margin:28px 0 10px;font-size:18px}
+.archive-section small{color:var(--faint);font-size:13px;font-weight:400}
 
 .post-list{display:grid;gap:16px;padding:24px 0}
 .post-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 24px;box-shadow:var(--shadow);transition:transform .15s ease,box-shadow .15s ease}

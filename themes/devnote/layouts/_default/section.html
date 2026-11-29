@@ -1,0 +1,44 @@
+{{ define "main" }}
+{{ partial "breadcrumb.html" . }}
+{{ $subs := .Sections.ByWeight }}
+{{ $direct := .RegularPages.ByWeight }}
+{{/* 语言层判定：有子框架目录，或直属页面是 framework bundle */}}
+{{ $fwBundles := where .RegularPages "Params.framework" true }}
+{{ $isLang := or (gt (len $subs) 0) (gt (len $fwBundles) 0) }}
+<section class="term-page">
+<h1>{{ .Title }}<small>{{ len .RegularPagesRecursive }} 篇</small></h1>
+{{ with .Description }}<p class="term-intro">{{ . }}</p>{{ end }}
+{{ with .Content }}<div class="term-intro">{{ . }}</div>{{ end }}
+
+{{ if $isLang }}
+{{/* ---------- 语言层：按框架分组 ---------- */}}
+{{ range $subs }}
+<section class="group">
+<h2 class="group-title"><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a><small>{{ len .RegularPagesRecursive }} 篇</small></h2>
+{{ with .Description }}<p class="group-desc">{{ . }}</p>{{ end }}
+<ul class="group-list">
+{{ range .RegularPages.ByWeight }}
+<li><a href="{{ .RelPermalink }}">{{ .Title }}</a><time>{{ .Date.Format "2006-01-02" }}</time></li>
+{{ end }}
+</ul>
+</section>
+{{ end }}
+{{ range $fwBundles.ByWeight }}
+<section class="group">
+<h2 class="group-title"><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h2>
+{{ with .Description }}<p class="group-desc">{{ . }}</p>{{ end }}
+</section>
+{{ end }}
+
+{{ else }}
+{{/* ---------- 框架层：文章卡片 + 分页 ---------- */}}
+<div class="post-list">
+{{ $paginator := .Paginate .RegularPages.ByWeight }}
+{{ range $paginator.Pages }}
+{{ partial "card.html" . }}
+{{ end }}
+{{ partial "pagination.html" $paginator }}
+</div>
+{{ end }}
+</section>
+{{ end }}
