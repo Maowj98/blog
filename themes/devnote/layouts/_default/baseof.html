@@ -2,11 +2,16 @@
 <html lang="{{ .Site.Language.Locale | default "zh-CN" }}" data-base="{{ .Site.Home.RelPermalink }}">
 {{- partial "head.html" . -}}
 <body>
+<div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
+<div class="read-progress" aria-hidden="true"><i id="read-bar"></i></div>
 {{- partial "header.html" . -}}
 <main class="container">
 {{- block "main" . }}{{- end }}
 </main>
 {{- partial "footer.html" . -}}
+<button class="backtop" id="backtop" aria-label="回到顶部" title="回到顶部">
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
 {{- $js := resources.Get "js/main.js" | minify | fingerprint -}}
 <script src="{{ $js.RelPermalink }}" defer></script>
 </body>

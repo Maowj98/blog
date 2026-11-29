@@ -2,35 +2,77 @@
 {{ $sections := .Site.Params.knowledgeSections | default (slice "java" "python" "golang" "vue") }}
 {{ $all := where .Site.RegularPages "Section" "in" $sections }}
 <section class="term-page">
-<h1>归档 <small>{{ len $all }} 篇</small></h1>
-{{ range $sections }}
-{{ with $.Site.GetPage (printf "/%s" .) }}
-<h2 class="archive-section"><a class="badge badge-{{ .Title | anchorize }}" href="{{ .RelPermalink }}">{{ .Title }}</a><small>{{ len .RegularPagesRecursive }} 篇</small></h2>
-{{ range .Sections.ByWeight }}
-<h3 class="group-sub">{{ .LinkTitle }}</h3>
-<ul class="archive-list">
-{{ range .RegularPages.ByWeight }}
-<li>
-<a href="{{ .RelPermalink }}">{{ .Title }}</a>
-<time>{{ .Date.Format "2006-01-02" }}</time>
-</li>
-{{ end }}
-</ul>
-{{ end }}
-{{ end }}
-{{ end }}
+<h1>归档时间轴 <small>{{ len $all }} 篇</small></h1>
+<div class="view-switch" role="tablist">
+<button type="button" id="view-time" class="on">按时间</button>
+<button type="button" id="view-sys">按体系</button>
+</div>
 
-<h2 class="archive-section"><small>按时间</small></h2>
+{{/* ---------- 视图一：按时间 ---------- */}}
+<div id="pane-time">
 {{ range $all.GroupByDate "2006" }}
-<h3 class="archive-year">{{ .Key }}</h3>
-<ul class="archive-list">
+<div class="tl-year reveal"><b>{{ .Key }}</b><em>{{ len .Pages }} 篇</em></div>
+<ol class="timeline">
 {{ range .Pages.ByDate.Reverse }}
-<li>
-<time>{{ .Date.Format "01-02" }}</time>
-<a href="{{ .RelPermalink }}">{{ .Title }}</a>
+{{ $root := .FirstSection }}
+<li class="tl-item reveal{{ with $root }} t-{{ .Title | anchorize }}{{ else }} t-misc{{ end }}">
+<a class="tl-card" href="{{ .RelPermalink }}">
+<div class="tl-top">
+{{ with $root }}<span class="badge badge-{{ .Title | anchorize }}">{{ .Title }}</span>{{ end }}
+{{ if and $root (ne .Parent $root) }}{{ with .Parent }}{{ if and (not .IsHome) (ne .Kind "taxonomy") }}<span class="crumb-sub">{{ .LinkTitle }}</span>{{ end }}{{ end }}{{ end }}
+<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01月02日" }}</time>
+{{ if $.Site.Params.showReadingTime }}<span>约 {{ .ReadingTime }} 分钟</span>{{ end }}
+</div>
+<div class="tl-title">{{ .Title }}</div>
+{{ with .Description }}<p class="tl-desc">{{ . }}</p>{{ end }}
+</a>
 </li>
 {{ end }}
-</ul>
+</ol>
 {{ end }}
+</div>
+
+{{/* ---------- 视图二：按体系 ---------- */}}
+{{ $langs := slice }}
+{{ range $sections }}{{ with $.Site.GetPage (printf "/%s" .) }}{{ $langs = $langs | append . }}{{ end }}{{ end }}
+{{ $langs := $langs.ByWeight }}
+<div id="pane-sys" hidden>
+{{ range $langs }}
+{{ $lang := . }}
+<div class="tl-group">
+<div class="tl-group-head reveal">
+<h2><a class="badge badge-{{ .Title | anchorize }}" href="{{ .RelPermalink }}">{{ .Title }}</a><span style="color:var(--faint);font-size:13px;font-weight:400">{{ len .RegularPagesRecursive }} 篇</span></h2>
+</div>
+{{ with .Description }}<p class="tl-group-desc">{{ . }}</p>{{ end }}
+{{ range .Pages.ByWeight }}
+{{ if .IsPage }}
+<ol class="timeline">
+<li class="tl-item reveal t-{{ $lang.Title | anchorize }}">
+<a class="tl-card" href="{{ .RelPermalink }}">
+<div class="tl-top"><span class="badge badge-{{ $lang.Title | anchorize }}">{{ $lang.Title }}</span><span class="crumb-sub">{{ .LinkTitle }}</span><time>{{ .Date.Format "2006-01-02" }}</time></div>
+<div class="tl-title">{{ .Title }}</div>
+{{ with .Description }}<p class="tl-desc">{{ . }}</p>{{ end }}
+</a>
+</li>
+</ol>
+{{ else }}
+<h3 class="group-sub reveal"><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a> · {{ len .RegularPagesRecursive }} 篇</h3>
+<ol class="timeline">
+{{ range .RegularPages.ByWeight }}
+<li class="tl-item reveal t-{{ $lang.Title | anchorize }}">
+<a class="tl-card" href="{{ .RelPermalink }}">
+<div class="tl-top"><time>{{ .Date.Format "2006-01-02" }}</time></div>
+<div class="tl-title">{{ .Title }}</div>
+{{ with .Description }}<p class="tl-desc">{{ . }}</p>{{ end }}
+</a>
+</li>
+{{ end }}
+</ol>
+{{ end }}
+{{ end }}
+</div>
+{{ end }}
+</div>
+
 </section>
 {{ end }}

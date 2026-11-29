@@ -1,23 +1,28 @@
 {{ define "main" }}
 {{ $sections := .Site.Params.knowledgeSections | default (slice "java" "python" "golang" "vue") }}
 {{ $all := where .Site.RegularPages "Section" "in" $sections }}
+{{ $langs := slice }}
+{{ range $sections }}{{ with $.Site.GetPage (printf "/%s" .) }}{{ $langs = $langs | append . }}{{ end }}{{ end }}
+{{ $langs := $langs.ByWeight }}
 <section class="hero">
+<span class="hero-badge">个人技术知识库 · 持续更新中</span>
 <h1>{{ .Site.Title }}</h1>
-<p>{{ .Site.Params.description }}</p>
+<p class="sub">{{ .Site.Params.description }}——从框架源码到高并发实战，{{ len $all }} 篇笔记构成完整的四语言知识体系。</p>
 <div class="hero-cats">
-{{ range $sections }}
-{{ with $.Site.GetPage (printf "/%s" .) }}
-<a class="badge badge-{{ .Title | anchorize }}" href="{{ .RelPermalink }}">{{ .Title }} <small>{{ len .RegularPagesRecursive }}</small></a>
-{{ end }}
+{{ range $langs }}
+<a class="badge badge-{{ .Title | anchorize }}" href="{{ .RelPermalink }}">{{ .Title }} <small>{{ len .RegularPagesRecursive }} 篇</small></a>
 {{ end }}
 </div>
 </section>
 
 <section class="sys-grid">
-{{ range $sections }}
-{{ with $.Site.GetPage (printf "/%s" .) }}
-<article class="sys-card">
-<h2><a class="badge badge-{{ .Title | anchorize }}" href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+{{ range $langs }}
+<article class="sys-card c-{{ .Title | anchorize }} reveal">
+<div class="sys-head">
+<span class="sys-icon">{{ truncate 1 .Title | upper }}</span>
+<h2><a href="{{ .RelPermalink }}" style="color:inherit">{{ .Title }}</a></h2>
+<span class="sys-count">{{ len .RegularPagesRecursive }} 篇</span>
+</div>
 {{ with .Description }}<p class="sys-desc">{{ . }}</p>{{ end }}
 <ul class="sys-subs">
 {{ range .Pages.ByWeight }}
@@ -25,7 +30,6 @@
 {{ end }}
 </ul>
 </article>
-{{ end }}
 {{ end }}
 </section>
 
@@ -36,6 +40,6 @@
 {{ partial "card.html" . }}
 {{ end }}
 </div>
-<p class="more-link"><a href="{{ "archives/" | relURL }}">查看全部 {{ len $all }} 篇 →</a></p>
+<p class="more-link"><a href="{{ .Site.Home.RelPermalink }}archives/">进入时间轴归档 · 全部 {{ len $all }} 篇 →</a></p>
 </section>
 {{ end }}
