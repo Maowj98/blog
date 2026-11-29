@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🚀 后端与前端技术笔记 · Dev Knowledge Notes
+# 🚀 JasonMao技术博客 · JasonMao's Tech Blog
 
 **从零散记录到完整知识体系 —— Java / Python / Go / Vue 四语言技术博客**
 

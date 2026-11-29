@@ -1,7 +1,7 @@
 baseURL = 'https://maowj98.github.io/blog/'
 locale = 'zh-CN'
 defaultContentLanguage = 'zh-cn'
-title = '后端与前端技术笔记'
+title = 'JasonMao技术博客'
 theme = 'devnote'
 enableRobotsTXT = true
 hasCJKLanguage = true
