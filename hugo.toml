@@ -18,7 +18,7 @@ timeZone = 'Asia/Shanghai'
   showToc = true
   keywords = 'Java,Spring,SpringBoot,SpringCloud,Python,Django,Flask,Golang,Gin,Echo,Vue'
   # 知识体系的顶层目录（同时也是首页/归档/搜索的取材范围）
-  knowledgeSections = ['java', 'python', 'golang', 'vue']
+  knowledgeSections = ['java', 'python', 'golang', 'vue', 'redis']
 
 [[menus.main]]
   name = '首页'
@@ -46,19 +46,24 @@ timeZone = 'Asia/Shanghai'
   weight = 5
 
 [[menus.main]]
+  name = 'Redis'
+  url = '/redis/'
+  weight = 6
+
+[[menus.main]]
   name = '标签'
   url = '/tags/'
-  weight = 6
+  weight = 7
 
 [[menus.main]]
   name = '归档'
   url = '/archives/'
-  weight = 7
+  weight = 8
 
 [[menus.main]]
   name = '关于'
   url = '/about/'
-  weight = 8
+  weight = 9
 
 [taxonomies]
   category = 'categories'

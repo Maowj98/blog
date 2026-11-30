@@ -8,7 +8,7 @@
 
 [![Live](https://img.shields.io/badge/🌐_在线阅读-maowj98.github.io%2Fblog-6d5cff?style=for-the-badge)](https://maowj98.github.io/blog/)
 ![Hugo](https://img.shields.io/badge/Hugo-v0.170-ff4088?style=for-the-badge&logo=hugo&logoColor=white)
-![Articles](https://img.shields.io/badge/文章-24%20篇-0ea5e9?style=for-the-badge)
+![Articles](https://img.shields.io/badge/文章-25%20篇-0ea5e9?style=for-the-badge)
 ![Pages](https://img.shields.io/badge/GitHub_Pages-自动部署-181717?style=for-the-badge&logo=github&logoColor=white)
 
 [**中文**](#-项目介绍中文) · [**English**](#-overview-english)
@@ -34,8 +34,9 @@
 | 🐍 **Python** | Django / Flask | 2 | MTV 架构 + ORM + DRF；蓝图 + 请求上下文 + SQLAlchemy | [进入](https://maowj98.github.io/blog/python/) |
 | 🐹 **Go** | Gin / Echo | 2 | 路由/中间件/绑定校验；Handler 返 error 设计与双框架对比选型 | [进入](https://maowj98.github.io/blog/golang/) |
 | 🖖 **Vue** | Vue 3 核心 / 工程化 | 2 | Proxy 响应式 + 组合式 API；Router 权限 + Pinia + Vite | [进入](https://maowj98.github.io/blog/vue/) |
+| ⚡ **Redis** | 源码解析 | 1 | SDS 内存设计哲学；系列待续：dict 渐进式 rehash、跳表、对象系统、事件循环、持久化、主从复制 | [进入](https://maowj98.github.io/blog/redis/) |
 
-**合计 24 篇**，其中 **Java 专栏 18 篇**为主线深度内容（源码解析 × 12 + 高并发实战 × 6）。
+**合计 25 篇**，其中 **Java 专栏 18 篇**为主线深度内容（源码解析 × 12 + 高并发实战 × 6）。
 
 ### ☕ Java 主线一：Spring / Spring Boot 源码解析（12 篇）
 
@@ -88,6 +89,7 @@ hugo-blog/
 │   ├── python/{django,flask} # Python 框架 ×2
 │   ├── golang/{gin,echo}     # Go 框架 ×2
 │   ├── vue/{core,engineering}# Vue 3 ×2
+│   └── redis/                # Redis 源码解析（系列连载中）
 │   ├── about/  archives/     # 关于 / 归档
 ├── themes/devnote/           # 自建主题（layouts / assets）
 ├── layouts/                  # 站点级模板覆盖（archives / index.json）
