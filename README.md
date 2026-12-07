@@ -2,13 +2,13 @@
 
 # 🚀 JasonMao技术博客 · JasonMao's Tech Blog
 
-**从零散记录到完整知识体系 —— Java / Python / Go / Vue 四语言技术博客**
+**从零散记录到完整知识体系 —— Java / Python / Go / Vue 四语言技术博客 · Redis 源码连载**
 
 [Hugo](https://gohugo.io) · [GitHub Pages](https://pages.github.com) · 自建主题 devnote · 零外部依赖 · 国内秒开
 
 [![Live](https://img.shields.io/badge/🌐_在线阅读-maowj98.github.io%2Fblog-6d5cff?style=for-the-badge)](https://maowj98.github.io/blog/)
 ![Hugo](https://img.shields.io/badge/Hugo-v0.170-ff4088?style=for-the-badge&logo=hugo&logoColor=white)
-![Articles](https://img.shields.io/badge/文章-29%20篇-0ea5e9?style=for-the-badge)
+![Articles](https://img.shields.io/badge/文章-31%20篇-0ea5e9?style=for-the-badge)
 ![Pages](https://img.shields.io/badge/GitHub_Pages-自动部署-181717?style=for-the-badge&logo=github&logoColor=white)
 
 [**中文**](#-项目介绍中文) · [**English**](#-overview-english)
@@ -20,7 +20,7 @@
 <a id="-项目介绍中文"></a>
 ## 📖 项目介绍（中文）
 
-这是一个基于 **Hugo** 静态框架 + **GitHub Pages** 托管的**个人技术知识库**，收录 **29 篇**成体系的技术笔记。内容不是零散的技巧堆砌，而是按「**语言 → 框架**」两级结构组织的完整学习路线，尤其侧重 **Java 后端源码解析**与**高并发实战**。
+这是一个基于 **Hugo** 静态框架 + **GitHub Pages** 托管的**个人技术知识库**，收录 **31 篇**成体系的技术笔记。内容不是零散的技巧堆砌，而是按「**语言 → 框架**」两级结构组织的完整学习路线，尤其侧重 **Java 后端源码解析**、**高并发实战**与 **Redis 源码连载**。
 
 > 🔗 **在线阅读地址：** https://maowj98.github.io/blog/
 
@@ -29,16 +29,16 @@
 | 语言 | 方向 | 篇数 | 核心内容 | 直达 |
 |:---:|:---|:---:|:---|:---|
 | ☕ **Java** | Spring 源码 | 6 | IoC 启动、Bean 生命周期、循环依赖三级缓存、AOP、事务传播 | [进入](https://maowj98.github.io/blog/java/spring/) |
-| ☕ **Java** | Spring Boot 源码 | 6 | run 启动全流程、自动装配、自定义 Starter、内嵌 Tomcat、配置绑定 | [进入](https://maowj98.github.io/blog/java/springboot/) |
+| ☕ **Java** | Spring Boot 源码 | 7 | run 启动全流程、自动装配、自定义 Starter、内嵌 Tomcat、配置绑定、IDEA 热加载插件原理 | [进入](https://maowj98.github.io/blog/java/springboot/) |
 | ☕ **Java** | Spring Cloud 高并发 | 6 | Gateway 调优、Nacos 容量、Feign 超时、Sentinel 限流、秒杀端到端 | [进入](https://maowj98.github.io/blog/java/springcloud/) |
 | 🐍 **Python** | Django / Flask | 2 | MTV 架构 + ORM + DRF；蓝图 + 请求上下文 + SQLAlchemy | [进入](https://maowj98.github.io/blog/python/) |
 | 🐹 **Go** | Gin / Echo | 2 | 路由/中间件/绑定校验；Handler 返 error 设计与双框架对比选型 | [进入](https://maowj98.github.io/blog/golang/) |
 | 🖖 **Vue** | Vue 3 核心 / 工程化 | 2 | Proxy 响应式 + 组合式 API；Router 权限 + Pinia + Vite | [进入](https://maowj98.github.io/blog/vue/) |
-| ⚡ **Redis** | 源码解析 | 5 | SDS 内存设计哲学、dict 渐进式 rehash、跳表与 zset、对象系统 type/encoding、事件循环 ae.c；系列待续：持久化、主从复制 | [进入](https://maowj98.github.io/blog/redis/) |
+| ⚡ **Redis** | 源码解析 | 6 | SDS 内存设计哲学、dict 渐进式 rehash、跳表与 zset、对象系统 type/encoding、事件循环 ae.c、RDB/AOF 持久化；系列待续：主从复制 | [进入](https://maowj98.github.io/blog/redis/) |
 
-**合计 29 篇**（含 Redis 源码连载 5 篇），其中 **Java 专栏 18 篇**为主线深度内容（源码解析 × 12 + 高并发实战 × 6）。
+**合计 31 篇**（含 Redis 源码连载 6 篇），其中 **Java 专栏 19 篇**为主线深度内容（源码解析 × 13 + 高并发实战 × 6）。
 
-### ☕ Java 主线一：Spring / Spring Boot 源码解析（12 篇）
+### ☕ Java 主线一：Spring / Spring Boot 源码解析（13 篇）
 
 用「系列编号」串成可直接跟读的源码主线，每篇都从**方法调用链**层面讲透，而非停留在 API 用法。
 
@@ -56,6 +56,7 @@
   3. 自定义 Starter 的完整工程实践（rate-limit-starter 示例）
   4. 内嵌 Tomcat 是如何被启动的（`onRefresh()` 时序 + 优雅停机）
   5. 配置绑定 `Binder` 与 `@ConfigurationProperties`（松散绑定/绑定三策略）
+  - 番外：`spring-hot-reload` IDEA 热加载插件的由来、增量编译与 JDI HotSwap 关键源码
 
 ### ☕ Java 主线二：Spring Cloud 高并发实战（6 篇）
 
@@ -67,6 +68,18 @@
 4. **OpenFeign** 调用层的超时预算、连接复用与重试放大效应
 5. **Sentinel** 限流熔断的工业级配置（滑动窗口、热点参数、系统自适应保护）
 6. **秒杀系统端到端设计** —— 流量洪峰到最终一致（缓存三件套、库存扣减、MQ 异步化、超卖防治）
+
+### ⚡ Redis 源码连载（6 篇，按 weight 顺序跟读）
+
+从最底层字节结构一路走到持久化与复制，每篇只拆一条主线，前后彼此呼应：
+
+1. SDS —— 字符串背后的内存设计哲学
+2. dict 渐进式 rehash —— 把一次停顿拆进一万个请求里
+3. 跳表 —— 为什么 zset 放弃了红黑树
+4. 对象系统 —— type 与 encoding 分离换来的一生自由
+5. 事件循环 —— 1500 行 ae.c 撑起的单线程帝国
+6. 持久化 —— fork、fsync 与一次和磁盘的谈判
+- 待续：主从复制（`psync` / `repl_backlog` / 无盘复制），收官 Redis 系列
 
 ### 🛠️ 技术栈与特性
 
@@ -84,12 +97,12 @@ hugo-blog/
 ├── content/                  # 内容（语言 → 框架 两级结构）
 │   ├── java/
 │   │   ├── spring/           # Spring 源码解析 ×6
-│   │   ├── springboot/       # Spring Boot 源码解析 ×6
+│   │   ├── springboot/       # Spring Boot 源码解析 ×7
 │   │   └── springcloud/      # Spring Cloud 高并发实战 ×6
 │   ├── python/{django,flask} # Python 框架 ×2
 │   ├── golang/{gin,echo}     # Go 框架 ×2
 │   ├── vue/{core,engineering}# Vue 3 ×2
-│   └── redis/                # Redis 源码解析（系列连载中）
+│   └── redis/                # Redis 源码解析 ×6（系列连载中）
 │   ├── about/  archives/     # 关于 / 归档
 ├── themes/devnote/           # 自建主题（layouts / assets）
 ├── layouts/                  # 站点级模板覆盖（archives / index.json）
@@ -101,7 +114,7 @@ hugo-blog/
 <a id="-overview-english"></a>
 ## 🌍 Overview (English)
 
-A **personal technical knowledge base** built with **Hugo** and hosted on **GitHub Pages**, containing **29 structured articles**. The content is organized as a learning path by *language → framework* rather than scattered tips, with a strong focus on **Java backend source-code analysis** and **high-concurrency practice**.
+A **personal technical knowledge base** built with **Hugo** and hosted on **GitHub Pages**, containing **31 structured articles**. The content is organized as a learning path by *language → framework* rather than scattered tips, with a strong focus on **Java backend source-code analysis**, **high-concurrency practice** and a running **Redis source-code series**.
 
 > 🔗 **Live site:** https://maowj98.github.io/blog/
 
@@ -110,21 +123,22 @@ A **personal technical knowledge base** built with **Hugo** and hosted on **GitH
 | Stack | Track | # | Highlights | Link |
 |:---:|:---|:---:|:---|:---|
 | ☕ **Java** | Spring internals | 6 | IoC bootstrap, Bean lifecycle, circular dependency (3-level cache), AOP, transaction propagation | [open](https://maowj98.github.io/blog/java/spring/) |
-| ☕ **Java** | Spring Boot internals | 6 | `run()` flow, auto-configuration, custom starter, embedded Tomcat, config binding | [open](https://maowj98.github.io/blog/java/springboot/) |
+| ☕ **Java** | Spring Boot internals | 7 | `run()` flow, auto-configuration, custom starter, embedded Tomcat, config binding, IDEA hot-reload plugin internals | [open](https://maowj98.github.io/blog/java/springboot/) |
 | ☕ **Java** | Spring Cloud @ scale | 6 | Gateway tuning, Nacos capacity, Feign timeouts, Sentinel circuit-breaking, flash-sale design | [open](https://maowj98.github.io/blog/java/springcloud/) |
 | 🐍 **Python** | Django / Flask | 2 | MTV + ORM + DRF; blueprints + request context + SQLAlchemy | [open](https://maowj98.github.io/blog/python/) |
 | 🐹 **Go** | Gin / Echo | 2 | routing/middleware/binding; error-return design & framework comparison | [open](https://maowj98.github.io/blog/golang/) |
 | 🖖 **Vue** | Vue 3 core / tooling | 2 | Proxy reactivity + Composition API; Router auth + Pinia + Vite | [open](https://maowj98.github.io/blog/vue/) |
-| ⚡ **Redis** | Source-code series | 5 | SDS memory design, dict incremental rehash, skiplist & zset, object system (type/encoding), event loop (ae.c); upcoming: persistence, replication | [open](https://maowj98.github.io/blog/redis/) |
+| ⚡ **Redis** | Source-code series | 6 | SDS memory design, dict incremental rehash, skiplist & zset, object system (type/encoding), event loop (ae.c), RDB/AOF persistence; upcoming: replication | [open](https://maowj98.github.io/blog/redis/) |
 
-**29 articles total**, of which **18 are the Java track** — the flagship deep-dive content (12 source-code + 6 high-concurrency).
+**31 articles total**, of which **19 are the Java track** — the flagship deep-dive content (13 source-code + 6 high-concurrency).
 
-### ☕ Java Track 1: Spring / Spring Boot Internals (12)
+### ☕ Java Track 1: Spring / Spring Boot Internals (13)
 
 Numbered series you can follow in order — each article explains the **method call chain**, not just API usage.
 
 - **Spring**: `refresh()` 12 steps · Bean lifecycle & extension points · circular dependency & the necessity of the 3-level cache · AOP proxy creation & interception chain · `@Transactional` propagation & failure cases · IoC/DI/AOP fundamentals
 - **Spring Boot**: `SpringApplication.run` full flow · auto-configuration from annotation to effect (incl. 2.7→3.x `imports` migration) · building a production custom starter · how embedded Tomcat boots · `Binder` & `@ConfigurationProperties`
+- **Bonus**: `spring-hot-reload` IDEA plugin — motivation, incremental compilation and JDI HotSwap key source
 
 ### ☕ Java Track 2: Spring Cloud High-Concurrency in Practice (6)
 
@@ -136,6 +150,18 @@ Centered on **Spring Cloud Alibaba**, ordered by how traffic flows in. The final
 4. **OpenFeign** timeout budget, connection reuse, retry amplification
 5. **Sentinel** industrial-grade flow control (sliding window, hotspot params, adaptive protect)
 6. **End-to-end flash-sale system** — traffic spike to eventual consistency (cache trio, stock deduction, MQ async, oversell prevention)
+
+### ⚡ Redis Source-Code Series (6, follow by weight)
+
+From the lowest-level byte layout all the way to persistence and replication — one thread per article, each echoing the previous:
+
+1. SDS — the memory design philosophy behind a string
+2. dict incremental rehash — splitting one pause into ten thousand requests
+3. Skiplist — why zset gave up the red-black tree
+4. Object system — a lifetime of freedom from splitting type and encoding
+5. Event loop — the single-threaded empire built on 1500 lines of ae.c
+6. Persistence — fork, fsync, and a negotiation with the disk
+- Upcoming: replication (`psync` / `repl_backlog` / diskless), closing the Redis series
 
 ### 🛠️ Tech Stack & Features
 
