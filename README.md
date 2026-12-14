@@ -2,13 +2,13 @@
 
 # 🚀 JasonMao技术博客 · JasonMao's Tech Blog
 
-**从零散记录到完整知识体系 —— Java / Python / Go / Vue 四语言技术博客 · Redis 源码连载**
+**从零散记录到完整知识体系 —— Java / Python / Go / Vue 四语言技术博客 · Redis / MySQL 源码连载**
 
 [Hugo](https://gohugo.io) · [GitHub Pages](https://pages.github.com) · 自建主题 devnote · 零外部依赖 · 国内秒开
 
 [![Live](https://img.shields.io/badge/🌐_在线阅读-maowj98.github.io%2Fblog-6d5cff?style=for-the-badge)](https://maowj98.github.io/blog/)
 ![Hugo](https://img.shields.io/badge/Hugo-v0.170-ff4088?style=for-the-badge&logo=hugo&logoColor=white)
-![Articles](https://img.shields.io/badge/文章-32%20篇-0ea5e9?style=for-the-badge)
+![Articles](https://img.shields.io/badge/文章-33%20篇-0ea5e9?style=for-the-badge)
 ![Pages](https://img.shields.io/badge/GitHub_Pages-自动部署-181717?style=for-the-badge&logo=github&logoColor=white)
 
 [**中文**](#-项目介绍中文) · [**English**](#-overview-english)
@@ -20,7 +20,7 @@
 <a id="-项目介绍中文"></a>
 ## 📖 项目介绍（中文）
 
-这是一个基于 **Hugo** 静态框架 + **GitHub Pages** 托管的**个人技术知识库**，收录 **32 篇**成体系的技术笔记。内容不是零散的技巧堆砌，而是按「**语言 → 框架**」两级结构组织的完整学习路线，尤其侧重 **Java 后端源码解析**、**高并发实战**与 **Redis 源码连载**。
+这是一个基于 **Hugo** 静态框架 + **GitHub Pages** 托管的**个人技术知识库**，收录 **33 篇**成体系的技术笔记。内容不是零散的技巧堆砌，而是按「**语言 → 框架**」两级结构组织的完整学习路线，尤其侧重 **Java 后端源码解析**、**高并发实战**与 **Redis / MySQL 源码连载**。
 
 > 🔗 **在线阅读地址：** https://maowj98.github.io/blog/
 
@@ -35,8 +35,9 @@
 | 🐹 **Go** | Gin / Echo | 2 | 路由/中间件/绑定校验；Handler 返 error 设计与双框架对比选型 | [进入](https://maowj98.github.io/blog/golang/) |
 | 🖖 **Vue** | Vue 3 核心 / 工程化 | 2 | Proxy 响应式 + 组合式 API；Router 权限 + Pinia + Vite | [进入](https://maowj98.github.io/blog/vue/) |
 | ⚡ **Redis** | 源码解析 | 7 | SDS 内存设计哲学、dict 渐进式 rehash、跳表与 zset、对象系统 type/encoding、事件循环 ae.c、RDB/AOF 持久化、主从复制 psync/repl_backlog/无盘复制；系列已收官 | [进入](https://maowj98.github.io/blog/redis/) |
+| 🐬 **MySQL** | 源码解析 | 1 | 一条 SQL 的完整调用链、handler 引擎边界、InnoDB 表空间/段/区/页/行世界观、页内槽目录与缓冲池 LRU midpoint；连载进行中 | [进入](https://maowj98.github.io/blog/mysql/) |
 
-**合计 32 篇**（含 Redis 源码连载 7 篇），其中 **Java 专栏 19 篇**为主线深度内容（源码解析 × 13 + 高并发实战 × 6）。
+**合计 33 篇**（含 Redis 源码连载 7 篇、MySQL 源码连载 1 篇），其中 **Java 专栏 19 篇**为主线深度内容（源码解析 × 13 + 高并发实战 × 6）。
 
 ### ☕ Java 主线一：Spring / Spring Boot 源码解析（13 篇）
 
@@ -80,7 +81,13 @@
 5. 事件循环 —— 1500 行 ae.c 撑起的单线程帝国
 6. 持久化 —— fork、fsync 与一次和磁盘的谈判
 7. 主从复制 —— psync、环形缓冲与「复制不是备份」（系列收官）
-- 下一个系列：**MySQL 源码**，仍按「总纲与最基础数据结构 → 逐层展开」的顺序编号跟读
+
+### 🐬 MySQL 源码连载（1 篇，按 weight 顺序跟读，进行中）
+
+与 Redis 一致，按「依赖展开方向」编号：先立调用链与最小存储单位的坐标系，再逐段放大索引、事务、日志与锁。
+
+1. 一条 SQL 的完整调用链，与 InnoDB 的页/表空间世界观（总纲：`do_command` → `mysql_parse` → `JOIN::optimize` → `handler` → `row_search_mvcc` → `buf_page_get_gen`）
+- 后续预告：B+树索引与回表 / 事务与 MVCC 可见性 / redo·undo 与崩溃恢复 / 锁与死锁检测 / binlog 与两阶段提交 / 复制
 
 ### 🛠️ 技术栈与特性
 
@@ -103,7 +110,8 @@ hugo-blog/
 │   ├── python/{django,flask} # Python 框架 ×2
 │   ├── golang/{gin,echo}     # Go 框架 ×2
 │   ├── vue/{core,engineering}# Vue 3 ×2
-│   └── redis/                # Redis 源码解析 ×7（系列收官）
+│   ├── redis/                # Redis 源码解析 ×7（系列收官）
+│   └── mysql/                # MySQL 源码解析 ×1（连载进行中）
 │   ├── about/  archives/     # 关于 / 归档
 ├── themes/devnote/           # 自建主题（layouts / assets）
 ├── layouts/                  # 站点级模板覆盖（archives / index.json）
@@ -115,7 +123,7 @@ hugo-blog/
 <a id="-overview-english"></a>
 ## 🌍 Overview (English)
 
-A **personal technical knowledge base** built with **Hugo** and hosted on **GitHub Pages**, containing **32 structured articles**. The content is organized as a learning path by *language → framework* rather than scattered tips, with a strong focus on **Java backend source-code analysis**, **high-concurrency practice** and a completed **Redis source-code series**.
+A **personal technical knowledge base** built with **Hugo** and hosted on **GitHub Pages**, containing **33 structured articles**. The content is organized as a learning path by *language → framework* rather than scattered tips, with a strong focus on **Java backend source-code analysis**, **high-concurrency practice**, a completed **Redis source-code series** and an ongoing **MySQL internals series**.
 
 > 🔗 **Live site:** https://maowj98.github.io/blog/
 
@@ -130,8 +138,9 @@ A **personal technical knowledge base** built with **Hugo** and hosted on **GitH
 | 🐹 **Go** | Gin / Echo | 2 | routing/middleware/binding; error-return design & framework comparison | [open](https://maowj98.github.io/blog/golang/) |
 | 🖖 **Vue** | Vue 3 core / tooling | 2 | Proxy reactivity + Composition API; Router auth + Pinia + Vite | [open](https://maowj98.github.io/blog/vue/) |
 | ⚡ **Redis** | Source-code series | 7 | SDS memory design, dict incremental rehash, skiplist & zset, object system (type/encoding), event loop (ae.c), RDB/AOF persistence, replication (psync / repl_backlog / diskless); series completed | [open](https://maowj98.github.io/blog/redis/) |
+| 🐬 **MySQL** | Source-code series | 1 | A SQL statement's full call chain, the handler engine boundary, InnoDB tablespace/segment/extent/page/row worldview, page slot directory & buffer-pool LRU midpoint; series ongoing | [open](https://maowj98.github.io/blog/mysql/) |
 
-**32 articles total**, of which **19 are the Java track** — the flagship deep-dive content (13 source-code + 6 high-concurrency).
+**33 articles total**, of which **19 are the Java track** — the flagship deep-dive content (13 source-code + 6 high-concurrency).
 
 ### ☕ Java Track 1: Spring / Spring Boot Internals (13)
 
@@ -163,7 +172,13 @@ From the lowest-level byte layout all the way to persistence and replication —
 5. Event loop — the single-threaded empire built on 1500 lines of ae.c
 6. Persistence — fork, fsync, and a negotiation with the disk
 7. Replication — psync, the ring buffer, and "replication is not backup" (series finale)
-- Next series: **MySQL internals**, again numbered from the overview and the most basic data structures
+
+### 🐬 MySQL Internals Series (1, follow by weight, ongoing)
+
+Same dependency-expansion order as the Redis series: establish the call chain and the smallest storage unit first, then zoom into indexes, transactions, logs and locks.
+
+1. A SQL statement's full call chain and the InnoDB page/tablespace worldview (overview: `do_command` → `mysql_parse` → `JOIN::optimize` → `handler` → `row_search_mvcc` → `buf_page_get_gen`)
+- Coming next: B+tree indexes & table lookup / transactions & MVCC visibility / redo·undo & crash recovery / locks & deadlock detection / binlog & two-phase commit / replication
 
 ### 🛠️ Tech Stack & Features
 
