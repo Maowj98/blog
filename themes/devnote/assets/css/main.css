@@ -15,6 +15,7 @@
   --python:#2563b8; --python-bg:#e3eefb; --python-2:#0ea5e9;
   --go:#0d9488; --go-bg:#dcf3f0; --go-2:#22c55e;
   --vue:#3a8a3f; --vue-bg:#e5f3e6; --vue-2:#65a30d;
+  --middleware:#7c3aed; --middleware-bg:#efe9fb; --middleware-2:#d946ef;
   --misc:#6e5fb0; --misc-bg:#ece9f9; --misc-2:#a855f7;
 }
 html[data-theme=dark]{
@@ -31,6 +32,7 @@ html[data-theme=dark]{
   --python:#6cb0f5; --python-bg:rgba(108,176,245,.14); --python-2:#38bdf8;
   --go:#3fc1b0; --go-bg:rgba(63,193,176,.14); --go-2:#4ade80;
   --vue:#74c374; --vue-bg:rgba(116,195,116,.14); --vue-2:#a3e635;
+  --middleware:#a78bfa; --middleware-bg:rgba(167,139,250,.14); --middleware-2:#e879f9;
   --misc:#b3a6ef; --misc-bg:rgba(179,166,239,.14); --misc-2:#c084fc;
 }
 *{box-sizing:border-box}
@@ -103,6 +105,7 @@ html[data-theme=dark] .i-moon{display:block}
 .badge-go,.badge-golang{color:#fff;background:linear-gradient(100deg,var(--go),var(--go-2));text-shadow:0 1px 2px rgba(0,0,0,.12)}
 .badge-vue{color:#fff;background:linear-gradient(100deg,var(--vue),var(--vue-2));text-shadow:0 1px 2px rgba(0,0,0,.12)}
 .badge-默认,.badge-about{color:#fff;background:var(--grad)}
+.badge-中间件{color:#fff;background:linear-gradient(100deg,var(--middleware),var(--middleware-2));text-shadow:0 1px 2px rgba(0,0,0,.12)}
 a.badge{color:#fff}
 
 /* ---- 玻璃卡片通用 ---- */
@@ -120,6 +123,7 @@ a.badge{color:#fff}
 .sys-card.c-python{--bar:linear-gradient(90deg,var(--python),var(--python-2))}
 .sys-card.c-go,.sys-card.c-golang{--bar:linear-gradient(90deg,var(--go),var(--go-2))}
 .sys-card.c-vue{--bar:linear-gradient(90deg,var(--vue),var(--vue-2))}
+.sys-card.c-中间件{--bar:linear-gradient(90deg,var(--middleware),var(--middleware-2))}
 .sys-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
 .sys-head h2{margin:0;font-size:17px}
 .sys-head .sys-count{margin-left:auto;font-size:12px;color:var(--faint);background:var(--accent-soft);border-radius:999px;padding:2px 10px;font-weight:600}
@@ -261,6 +265,7 @@ html.js-anim .timeline::before{background-size:100% 200%;animation:flow 3.2s lin
 .tl-item.t-python{--node:var(--python)}
 .tl-item.t-go,.tl-item.t-golang{--node:var(--go)}
 .tl-item.t-vue{--node:var(--vue)}
+.tl-item.t-中间件{--node:var(--middleware)}
 .tl-item.t-misc{--node:var(--misc)}
 .tl-card{display:block;background:var(--surface);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:16px;padding:16px 20px;color:var(--text);box-shadow:var(--shadow-sm);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
 .tl-card:hover{text-decoration:none;transform:translateX(6px);border-color:color-mix(in srgb,var(--node,var(--accent)) 45%,transparent);box-shadow:0 10px 30px -10px color-mix(in srgb,var(--node,var(--accent)) 40%,transparent)}

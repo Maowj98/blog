@@ -1,4 +1,5 @@
 ---
+aliases: ["/mysql/btree-index-source/"]
 weight: 2
 title: "MySQL 源码解析（二）：B+树索引、row_search_mvcc 与回表的真实代价"
 date: 2026-12-14 21:20:00

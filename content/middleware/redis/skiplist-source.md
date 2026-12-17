@@ -1,4 +1,5 @@
 ---
+aliases: ["/redis/skiplist-source/"]
 weight: 3
 title: "Redis 源码解析（三）：跳表——为什么 zset 放弃了红黑树"
 date: 2026-12-02 09:10:00

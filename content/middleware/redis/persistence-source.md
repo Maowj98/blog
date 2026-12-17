@@ -1,4 +1,5 @@
 ---
+aliases: ["/redis/persistence-source/"]
 weight: 6
 title: "Redis 源码解析（六）：持久化——fork、fsync 与一次和磁盘的谈判"
 date: 2026-12-07 09:00:00

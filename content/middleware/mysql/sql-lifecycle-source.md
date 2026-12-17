@@ -1,4 +1,5 @@
 ---
+aliases: ["/mysql/sql-lifecycle-source/"]
 weight: 1
 title: "MySQL 源码解析（一）：一条 SQL 的完整调用链，与 InnoDB 的页/表空间世界观"
 date: 2026-12-14 09:00:00

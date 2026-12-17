@@ -1,4 +1,5 @@
 ---
+aliases: ["/redis/eventloop-source/"]
 weight: 5
 title: "Redis 源码解析（五）：事件循环——1500 行 ae.c 撑起的单线程帝国"
 date: 2026-12-06 09:00:00

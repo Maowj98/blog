@@ -7,7 +7,7 @@
 <section class="hero">
 <span class="hero-badge">个人技术知识库 · 持续更新中</span>
 <h1>{{ .Site.Title }}</h1>
-<p class="sub">{{ .Site.Params.description }}——从框架源码到高并发实战，{{ len $all }} 篇笔记构成完整的四语言知识体系。</p>
+<p class="sub">{{ .Site.Params.description }}——从框架源码到高并发实战、从语言到中间件内核，{{ len $all }} 篇笔记构成完整的知识体系。</p>
 <div class="hero-cats">
 {{ range $langs }}
 <a class="badge badge-{{ .Title | anchorize }}" href="{{ .RelPermalink }}">{{ .Title }} <small>{{ len .RegularPagesRecursive }} 篇</small></a>

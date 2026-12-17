@@ -1,4 +1,5 @@
 ---
+aliases: ["/redis/replication-source/"]
 weight: 7
 title: "Redis 源码解析（七）：主从复制——psync、环形缓冲与『复制不是备份』"
 date: 2026-12-11 09:00:00

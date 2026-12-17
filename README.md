@@ -2,7 +2,7 @@
 
 # 🚀 JasonMao技术博客 · JasonMao's Tech Blog
 
-**从零散记录到完整知识体系 —— Java / Python / Go / Vue 四语言技术博客 · Redis / MySQL 源码连载**
+**从零散记录到完整知识体系 —— Java / Python / Go / Vue 四语言技术博客 · 中间件（Redis / MySQL）源码连载**
 
 [Hugo](https://gohugo.io) · [GitHub Pages](https://pages.github.com) · 自建主题 devnote · 零外部依赖 · 国内秒开
 
@@ -20,7 +20,7 @@
 <a id="-项目介绍中文"></a>
 ## 📖 项目介绍（中文）
 
-这是一个基于 **Hugo** 静态框架 + **GitHub Pages** 托管的**个人技术知识库**，收录 **35 篇**成体系的技术笔记。内容不是零散的技巧堆砌，而是按「**语言 → 框架**」两级结构组织的完整学习路线，尤其侧重 **Java 后端源码解析**、**高并发实战**与 **Redis / MySQL 源码连载**。
+这是一个基于 **Hugo** 静态框架 + **GitHub Pages** 托管的**个人技术知识库**，收录 **35 篇**成体系的技术笔记。内容不是零散的技巧堆砌，而是按「**语言 → 框架**」「**中间件 → 源码系列**」两级结构组织的完整学习路线，尤其侧重 **Java 后端源码解析**、**高并发实战**与**中间件源码连载（Redis / MySQL）**。
 
 > 🔗 **在线阅读地址：** https://maowj98.github.io/blog/
 
@@ -34,8 +34,8 @@
 | 🐍 **Python** | Django / Flask | 2 | MTV 架构 + ORM + DRF；蓝图 + 请求上下文 + SQLAlchemy | [进入](https://maowj98.github.io/blog/python/) |
 | 🐹 **Go** | Gin / Echo | 2 | 路由/中间件/绑定校验；Handler 返 error 设计与双框架对比选型 | [进入](https://maowj98.github.io/blog/golang/) |
 | 🖖 **Vue** | Vue 3 核心 / 工程化 | 2 | Proxy 响应式 + 组合式 API；Router 权限 + Pinia + Vite | [进入](https://maowj98.github.io/blog/vue/) |
-| ⚡ **Redis** | 源码解析 | 7 | SDS 内存设计哲学、dict 渐进式 rehash、跳表与 zset、对象系统 type/encoding、事件循环 ae.c、RDB/AOF 持久化、主从复制 psync/repl_backlog/无盘复制；系列已收官 | [进入](https://maowj98.github.io/blog/redis/) |
-| 🐬 **MySQL** | 源码解析 | 3 | 一条 SQL 的完整调用链、handler 引擎边界、InnoDB 表空间/段/区/页/行世界观与缓冲池 LRU midpoint；B+树定位、`row_search_mvcc` 与回表代价、ICP/MRR/覆盖索引；`trx_t`/ReadView 可见性判据、版本链与 RC/RR 快照粒度；连载进行中 | [进入](https://maowj98.github.io/blog/mysql/) |
+| ⚡ **中间件 · Redis** | 源码解析 | 7 | SDS 内存设计哲学、dict 渐进式 rehash、跳表与 zset、对象系统 type/encoding、事件循环 ae.c、RDB/AOF 持久化、主从复制 psync/repl_backlog/无盘复制；系列已收官 | [进入](https://maowj98.github.io/blog/middleware/redis/) |
+| 🐬 **中间件 · MySQL** | 源码解析 | 3 | 一条 SQL 的完整调用链、handler 引擎边界、InnoDB 表空间/段/区/页/行世界观与缓冲池 LRU midpoint；B+树定位、`row_search_mvcc` 与回表代价、ICP/MRR/覆盖索引；`trx_t`/ReadView 可见性判据、版本链与 RC/RR 快照粒度；连载进行中 | [进入](https://maowj98.github.io/blog/middleware/mysql/) |
 
 **合计 35 篇**（含 Redis 源码连载 7 篇、MySQL 源码连载 3 篇），其中 **Java 专栏 19 篇**为主线深度内容（源码解析 × 13 + 高并发实战 × 6）。
 
@@ -104,7 +104,7 @@
 hugo-blog/
 ├── hugo.toml                 # 站点配置（baseURL / 菜单 / taxonomy / 高亮）
 ├── deploy.sh                 # 一键构建 + 发布脚本
-├── content/                  # 内容（语言 → 框架 两级结构）
+├── content/                  # 内容（语言→框架 / 中间件→系列 两级结构）
 │   ├── java/
 │   │   ├── spring/           # Spring 源码解析 ×6
 │   │   ├── springboot/       # Spring Boot 源码解析 ×7
@@ -112,8 +112,9 @@ hugo-blog/
 │   ├── python/{django,flask} # Python 框架 ×2
 │   ├── golang/{gin,echo}     # Go 框架 ×2
 │   ├── vue/{core,engineering}# Vue 3 ×2
-│   ├── redis/                # Redis 源码解析 ×7（系列收官）
-│   └── mysql/                # MySQL 源码解析 ×3（连载进行中）
+│   └── middleware/          # 中间件源码连载
+│       ├── redis/           # Redis 源码解析 ×7（系列收官）
+│       └── mysql/           # MySQL 源码解析 ×3（连载进行中）
 │   ├── about/  archives/     # 关于 / 归档
 ├── themes/devnote/           # 自建主题（layouts / assets）
 ├── layouts/                  # 站点级模板覆盖（archives / index.json）
@@ -125,7 +126,7 @@ hugo-blog/
 <a id="-overview-english"></a>
 ## 🌍 Overview (English)
 
-A **personal technical knowledge base** built with **Hugo** and hosted on **GitHub Pages**, containing **35 structured articles**. The content is organized as a learning path by *language → framework* rather than scattered tips, with a strong focus on **Java backend source-code analysis**, **high-concurrency practice**, a completed **Redis source-code series** and an ongoing **MySQL internals series**.
+A **personal technical knowledge base** built with **Hugo** and hosted on **GitHub Pages**, containing **35 structured articles**. The content is organized as a learning path by *language → framework* and *middleware → source-code series* rather than scattered tips, with a strong focus on **Java backend source-code analysis**, **high-concurrency practice**, a completed **Redis source-code series** and an ongoing **MySQL internals series**.
 
 > 🔗 **Live site:** https://maowj98.github.io/blog/
 
@@ -139,8 +140,8 @@ A **personal technical knowledge base** built with **Hugo** and hosted on **GitH
 | 🐍 **Python** | Django / Flask | 2 | MTV + ORM + DRF; blueprints + request context + SQLAlchemy | [open](https://maowj98.github.io/blog/python/) |
 | 🐹 **Go** | Gin / Echo | 2 | routing/middleware/binding; error-return design & framework comparison | [open](https://maowj98.github.io/blog/golang/) |
 | 🖖 **Vue** | Vue 3 core / tooling | 2 | Proxy reactivity + Composition API; Router auth + Pinia + Vite | [open](https://maowj98.github.io/blog/vue/) |
-| ⚡ **Redis** | Source-code series | 7 | SDS memory design, dict incremental rehash, skiplist & zset, object system (type/encoding), event loop (ae.c), RDB/AOF persistence, replication (psync / repl_backlog / diskless); series completed | [open](https://maowj98.github.io/blog/redis/) |
-| 🐬 **MySQL** | Source-code series | 3 | A SQL statement's full call chain, the handler engine boundary, InnoDB page/tablespace worldview & buffer-pool LRU midpoint; B+tree lookup, `row_search_mvcc`, table-lookup cost, ICP / MRR / covering index; `trx_t`/ReadView visibility rules, version chains and RC/RR snapshot granularity; series ongoing | [open](https://maowj98.github.io/blog/mysql/) |
+| ⚡ **Middleware · Redis** | Source-code series | 7 | SDS memory design, dict incremental rehash, skiplist & zset, object system (type/encoding), event loop (ae.c), RDB/AOF persistence, replication (psync / repl_backlog / diskless); series completed | [open](https://maowj98.github.io/blog/middleware/redis/) |
+| 🐬 **Middleware · MySQL** | Source-code series | 3 | A SQL statement's full call chain, the handler engine boundary, InnoDB page/tablespace worldview & buffer-pool LRU midpoint; B+tree lookup, `row_search_mvcc`, table-lookup cost, ICP / MRR / covering index; `trx_t`/ReadView visibility rules, version chains and RC/RR snapshot granularity; series ongoing | [open](https://maowj98.github.io/blog/middleware/mysql/) |
 
 **35 articles total**, of which **19 are the Java track** — the flagship deep-dive content (13 source-code + 6 high-concurrency).
 

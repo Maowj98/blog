@@ -1,4 +1,5 @@
 ---
+aliases: ["/redis/dict-source/"]
 weight: 2
 title: "Redis 源码解析（二）：dict 渐进式 rehash——把一次停顿拆进一万个请求里"
 date: 2026-12-01 09:30:00

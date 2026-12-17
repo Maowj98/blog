@@ -1,4 +1,5 @@
 ---
+aliases: ["/redis/object-encoding-source/"]
 weight: 4
 title: "Redis 源码解析（四）：对象系统——type 与 encoding 分离换来的一生自由"
 date: 2026-12-04 09:00:00

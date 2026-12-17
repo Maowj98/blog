@@ -1,4 +1,5 @@
 ---
+aliases: ["/redis/sds-source/"]
 weight: 1
 title: "Redis 源码解析（一）：SDS——一个字符串背后的内存设计哲学"
 date: 2026-11-30 10:20:00

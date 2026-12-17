@@ -1,4 +1,5 @@
 ---
+aliases: ["/mysql/mvcc-readview-source/"]
 weight: 3
 title: "MySQL 源码解析（三）：事务与 MVCC——ReadView 判据、版本链，以及快照读为什么不加锁"
 date: 2026-12-17 15:58:00

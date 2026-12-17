@@ -5,7 +5,7 @@
 {
   "uri": {{ $p.RelPermalink | jsonify }},
   "title": {{ $p.Title | jsonify }},
-  "section": {{ $p.Section | jsonify }},
+  "section": {{ with $p.FirstSection }}{{ .Title | jsonify }}{{ else }}{{ $p.Section | jsonify }}{{ end }},
   "path": {{ $p.Parent.LinkTitle | jsonify }},
   "tags": {{ $p.Params.tags | default slice | jsonify }},
   "summary": {{ $p.Description | jsonify }},
