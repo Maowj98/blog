@@ -8,7 +8,7 @@
 
 [![Live](https://img.shields.io/badge/🌐_在线阅读-maowj98.github.io%2Fblog-6d5cff?style=for-the-badge)](https://maowj98.github.io/blog/)
 ![Hugo](https://img.shields.io/badge/Hugo-v0.170-ff4088?style=for-the-badge&logo=hugo&logoColor=white)
-![Articles](https://img.shields.io/badge/文章-35%20篇-0ea5e9?style=for-the-badge)
+![Articles](https://img.shields.io/badge/文章-36%20篇-0ea5e9?style=for-the-badge)
 ![Pages](https://img.shields.io/badge/GitHub_Pages-自动部署-181717?style=for-the-badge&logo=github&logoColor=white)
 
 [**中文**](#-项目介绍中文) · [**English**](#-overview-english)
@@ -20,7 +20,7 @@
 <a id="-项目介绍中文"></a>
 ## 📖 项目介绍（中文）
 
-这是一个基于 **Hugo** 静态框架 + **GitHub Pages** 托管的**个人技术知识库**，收录 **35 篇**成体系的技术笔记。内容不是零散的技巧堆砌，而是按「**语言 → 框架**」「**中间件 → 源码系列**」两级结构组织的完整学习路线，尤其侧重 **Java 后端源码解析**、**高并发实战**与**中间件源码连载（Redis / MySQL）**。
+这是一个基于 **Hugo** 静态框架 + **GitHub Pages** 托管的**个人技术知识库**，收录 **36 篇**成体系的技术笔记。内容不是零散的技巧堆砌，而是按「**语言 → 框架**」「**中间件 → 源码系列**」两级结构组织的完整学习路线，尤其侧重 **Java 后端源码解析**、**高并发实战**与**中间件源码连载（Redis / MySQL）**。
 
 > 🔗 **在线阅读地址：** https://maowj98.github.io/blog/
 
@@ -35,9 +35,9 @@
 | 🐹 **Go** | Gin / Echo | 2 | 路由/中间件/绑定校验；Handler 返 error 设计与双框架对比选型 | [进入](https://maowj98.github.io/blog/golang/) |
 | 🖖 **Vue** | Vue 3 核心 / 工程化 | 2 | Proxy 响应式 + 组合式 API；Router 权限 + Pinia + Vite | [进入](https://maowj98.github.io/blog/vue/) |
 | ⚡ **中间件 · Redis** | 源码解析 | 7 | SDS 内存设计哲学、dict 渐进式 rehash、跳表与 zset、对象系统 type/encoding、事件循环 ae.c、RDB/AOF 持久化、主从复制 psync/repl_backlog/无盘复制；系列已收官 | [进入](https://maowj98.github.io/blog/middleware/redis/) |
-| 🐬 **中间件 · MySQL** | 源码解析 | 3 | 一条 SQL 的完整调用链、handler 引擎边界、InnoDB 表空间/段/区/页/行世界观与缓冲池 LRU midpoint；B+树定位、`row_search_mvcc` 与回表代价、ICP/MRR/覆盖索引；`trx_t`/ReadView 可见性判据、版本链与 RC/RR 快照粒度；连载进行中 | [进入](https://maowj98.github.io/blog/middleware/mysql/) |
+| 🐬 **中间件 · MySQL** | 源码解析 | 4 | 一条 SQL 的完整调用链、handler 引擎边界、InnoDB 表空间/段/区/页/行世界观与缓冲池 LRU midpoint；B+树定位、`row_search_mvcc` 与回表代价、ICP/MRR/覆盖索引；`trx_t`/ReadView 可见性判据、版本链与 RC/RR 快照粒度；redo 三线程流水线、mtr、checkpoint 水位与崩溃恢复、flush 三档 RPO 合同；连载进行中 | [进入](https://maowj98.github.io/blog/middleware/mysql/) |
 
-**合计 35 篇**（含 Redis 源码连载 7 篇、MySQL 源码连载 3 篇），其中 **Java 专栏 19 篇**为主线深度内容（源码解析 × 13 + 高并发实战 × 6）。
+**合计 36 篇**（含 Redis 源码连载 7 篇、MySQL 源码连载 4 篇），其中 **Java 专栏 19 篇**为主线深度内容（源码解析 × 13 + 高并发实战 × 6）。
 
 ### ☕ Java 主线一：Spring / Spring Boot 源码解析（13 篇）
 
@@ -82,14 +82,15 @@
 6. 持久化 —— fork、fsync 与一次和磁盘的谈判
 7. 主从复制 —— psync、环形缓冲与「复制不是备份」（系列收官）
 
-### 🐬 MySQL 源码连载（3 篇，按 weight 顺序跟读，进行中）
+### 🐬 MySQL 源码连载（4 篇，按 weight 顺序跟读，进行中）
 
 与 Redis 一致，按「依赖展开方向」编号：先立调用链与最小存储单位的坐标系，再逐段放大索引、事务、日志与锁。
 
 1. 一条 SQL 的完整调用链，与 InnoDB 的页/表空间世界观（总纲：`do_command` → `mysql_parse` → `JOIN::optimize` → `handler` → `row_search_mvcc` → `buf_page_get_gen`）
 2. B+树索引、`row_search_mvcc` 与回表的真实代价（聚簇/二级索引物理差异、页内槽目录二分、ICP / MRR / 覆盖索引、页分裂与写放大）
 3. 事务与 MVCC——ReadView 判据、版本链，以及快照读为什么不加锁（`trx_t` 懒启动、四元组判据、`trx_undo_prev_version_build`、RC/RR 的 view_open 分岔、半一致读）
-- 后续预告：redo·undo 与崩溃恢复 / 锁与死锁检测 / binlog 与两阶段提交 / 复制
+4. redo、checkpoint 与崩溃恢复——WAL 是一场对磁盘的谈判（log_writer/flusher/notifier 三线程流水线与组批、log_buffer 环形停写、mtr 页级原子边界、checkpoint 水位与 RTO、恢复三段扫描/前滚/回滚、`flush_log_at_trx_commit` 三档 RPO 合同、undo 表空间与 purge）
+- 后续预告：binlog 与两阶段提交 / 锁与死锁检测 / 复制
 
 ### 🛠️ 技术栈与特性
 
@@ -114,7 +115,7 @@ hugo-blog/
 │   ├── vue/{core,engineering}# Vue 3 ×2
 │   └── middleware/          # 中间件源码连载
 │       ├── redis/           # Redis 源码解析 ×7（系列收官）
-│       └── mysql/           # MySQL 源码解析 ×3（连载进行中）
+│       └── mysql/           # MySQL 源码解析 ×4（连载进行中）
 │   ├── about/  archives/     # 关于 / 归档
 ├── themes/devnote/           # 自建主题（layouts / assets）
 ├── layouts/                  # 站点级模板覆盖（archives / index.json）
@@ -126,7 +127,7 @@ hugo-blog/
 <a id="-overview-english"></a>
 ## 🌍 Overview (English)
 
-A **personal technical knowledge base** built with **Hugo** and hosted on **GitHub Pages**, containing **35 structured articles**. The content is organized as a learning path by *language → framework* and *middleware → source-code series* rather than scattered tips, with a strong focus on **Java backend source-code analysis**, **high-concurrency practice**, a completed **Redis source-code series** and an ongoing **MySQL internals series**.
+A **personal technical knowledge base** built with **Hugo** and hosted on **GitHub Pages**, containing **36 structured articles**. The content is organized as a learning path by *language → framework* and *middleware → source-code series* rather than scattered tips, with a strong focus on **Java backend source-code analysis**, **high-concurrency practice**, a completed **Redis source-code series** and an ongoing **MySQL internals series**.
 
 > 🔗 **Live site:** https://maowj98.github.io/blog/
 
@@ -141,9 +142,9 @@ A **personal technical knowledge base** built with **Hugo** and hosted on **GitH
 | 🐹 **Go** | Gin / Echo | 2 | routing/middleware/binding; error-return design & framework comparison | [open](https://maowj98.github.io/blog/golang/) |
 | 🖖 **Vue** | Vue 3 core / tooling | 2 | Proxy reactivity + Composition API; Router auth + Pinia + Vite | [open](https://maowj98.github.io/blog/vue/) |
 | ⚡ **Middleware · Redis** | Source-code series | 7 | SDS memory design, dict incremental rehash, skiplist & zset, object system (type/encoding), event loop (ae.c), RDB/AOF persistence, replication (psync / repl_backlog / diskless); series completed | [open](https://maowj98.github.io/blog/middleware/redis/) |
-| 🐬 **Middleware · MySQL** | Source-code series | 3 | A SQL statement's full call chain, the handler engine boundary, InnoDB page/tablespace worldview & buffer-pool LRU midpoint; B+tree lookup, `row_search_mvcc`, table-lookup cost, ICP / MRR / covering index; `trx_t`/ReadView visibility rules, version chains and RC/RR snapshot granularity; series ongoing | [open](https://maowj98.github.io/blog/middleware/mysql/) |
+| 🐬 **Middleware · MySQL** | Source-code series | 4 | A SQL statement's full call chain, the handler engine boundary, InnoDB page/tablespace worldview & buffer-pool LRU midpoint; B+tree lookup, `row_search_mvcc`, table-lookup cost, ICP / MRR / covering index; `trx_t`/ReadView visibility rules, version chains and RC/RR snapshot granularity; redo's 3-thread pipeline, mtr page atomicity, checkpoint watermark & crash recovery, the 3-level `flush_log_at_trx_commit` RPO contract; series ongoing | [open](https://maowj98.github.io/blog/middleware/mysql/) |
 
-**35 articles total**, of which **19 are the Java track** — the flagship deep-dive content (13 source-code + 6 high-concurrency).
+**36 articles total**, of which **19 are the Java track** — the flagship deep-dive content (13 source-code + 6 high-concurrency).
 
 ### ☕ Java Track 1: Spring / Spring Boot Internals (13)
 
@@ -176,14 +177,15 @@ From the lowest-level byte layout all the way to persistence and replication —
 6. Persistence — fork, fsync, and a negotiation with the disk
 7. Replication — psync, the ring buffer, and "replication is not backup" (series finale)
 
-### 🐬 MySQL Internals Series (3, follow by weight, ongoing)
+### 🐬 MySQL Internals Series (4, follow by weight, ongoing)
 
 Same dependency-expansion order as the Redis series: establish the call chain and the smallest storage unit first, then zoom into indexes, transactions, logs and locks.
 
 1. A SQL statement's full call chain and the InnoDB page/tablespace worldview (overview: `do_command` → `mysql_parse` → `JOIN::optimize` → `handler` → `row_search_mvcc` → `buf_page_get_gen`)
 2. B+tree indexes, `row_search_mvcc` and the real cost of table lookup (clustered vs secondary index, slot-directory binary search, ICP / MRR / covering index, page splits & write amplification)
 3. Transactions & MVCC — ReadView visibility rules, version chains, and when snapshot reads really lock (`trx_t` lazy start, the 4-tuple check, `trx_undo_prev_version_build`, RC/RR `view_open` split, semi-consistent read)
-- Coming next: redo·undo & crash recovery / locks & deadlock detection / binlog & two-phase commit / replication
+4. Redo, checkpoint & crash recovery — WAL as a negotiation with the disk (log_writer/flusher/notifier pipeline & group commit, ring-buffer stall when log_buffer fills, mtr page-level atomicity, checkpoint watermark vs RTO, analyze/redo/undo recovery phases, the 3-level `flush_log_at_trx_commit` RPO contract, undo tablespaces & purge)
+- Coming next: binlog & two-phase commit / locks & deadlock detection / replication
 
 ### 🛠️ Tech Stack & Features
 
