@@ -2,13 +2,13 @@
 
 # 🚀 JasonMao技术博客 · JasonMao's Tech Blog
 
-**从零散记录到完整知识体系 —— Java / Python / Go / Vue 四语言技术博客 · 中间件（Redis / MySQL）源码连载**
+**从零散记录到完整知识体系 —— Java / Python / Go / Vue 四语言技术博客 · 中间件（Redis / MySQL / RocketMQ）源码连载**
 
 [Hugo](https://gohugo.io) · [GitHub Pages](https://pages.github.com) · 自建主题 devnote · 零外部依赖 · 国内秒开
 
 [![Live](https://img.shields.io/badge/🌐_在线阅读-maowj98.github.io%2Fblog-6d5cff?style=for-the-badge)](https://maowj98.github.io/blog/)
 ![Hugo](https://img.shields.io/badge/Hugo-v0.170-ff4088?style=for-the-badge&logo=hugo&logoColor=white)
-![Articles](https://img.shields.io/badge/文章-39%20篇-0ea5e9?style=for-the-badge)
+![Articles](https://img.shields.io/badge/文章-40%20篇-0ea5e9?style=for-the-badge)
 ![Pages](https://img.shields.io/badge/GitHub_Pages-自动部署-181717?style=for-the-badge&logo=github&logoColor=white)
 
 [**中文**](#-项目介绍中文) · [**English**](#-overview-english)
@@ -20,7 +20,7 @@
 <a id="-项目介绍中文"></a>
 ## 📖 项目介绍（中文）
 
-这是一个基于 **Hugo** 静态框架 + **GitHub Pages** 托管的**个人技术知识库**，收录 **39 篇**成体系的技术笔记。内容不是零散的技巧堆砌，而是按「**语言 → 框架**」「**中间件 → 源码系列**」两级结构组织的完整学习路线，尤其侧重 **Java 后端源码解析**、**高并发实战**与**中间件源码连载（Redis / MySQL）**。
+这是一个基于 **Hugo** 静态框架 + **GitHub Pages** 托管的**个人技术知识库**，收录 **40 篇**成体系的技术笔记。内容不是零散的技巧堆砌，而是按「**语言 → 框架**」「**中间件 → 源码系列**」两级结构组织的完整学习路线，尤其侧重 **Java 后端源码解析**、**高并发实战**与**中间件源码连载（Redis / MySQL / RocketMQ）**。
 
 > 🔗 **在线阅读地址：** https://maowj98.github.io/blog/
 
@@ -36,8 +36,9 @@
 | 🖖 **Vue** | Vue 3 核心 / 工程化 | 2 | Proxy 响应式 + 组合式 API；Router 权限 + Pinia + Vite | [进入](https://maowj98.github.io/blog/vue/) |
 | ⚡ **中间件 · Redis** | 源码解析 | 7 | SDS 内存设计哲学、dict 渐进式 rehash、跳表与 zset、对象系统 type/encoding、事件循环 ae.c、RDB/AOF 持久化、主从复制 psync/repl_backlog/无盘复制；系列已收官 | [进入](https://maowj98.github.io/blog/middleware/redis/) |
 | 🐬 **中间件 · MySQL** | 源码解析 | 7 | 一条 SQL 的完整调用链、handler 引擎边界、InnoDB 表空间/段/区/页/行世界观与缓冲池 LRU midpoint；B+树定位、`row_search_mvcc` 与回表代价、ICP/MRR/覆盖索引；`trx_t`/ReadView 可见性判据、版本链与 RC/RR 快照粒度；redo 流水线、mtr、checkpoint 水位与崩溃恢复、flush 三档 RPO 合同；binlog 与两阶段提交、ordered_commit 组提交、崩溃裁决树、sync_binlog 九宫格、ROW 格式与 GTID；锁模式兼容矩阵、next-key/gap/插入意向锁与 RR 幻读防线、死锁检测 O(n) 风暴与热点行治理；复制与高可用——Binlog_sender 三段流水线、LOGICAL_CLOCK 并行回放、AFTER_SYNC 无损半同步、GTID 集合运算与自动 failover 三角债；**七篇收官** | [进入](https://maowj98.github.io/blog/middleware/mysql/) |
+| 🔔 **中间件 · RocketMQ** | 源码解析 | 1 | 消息存储总纲——CommitLog 把所有队列混写一条文件的反范式豪赌、asyncPutMessage 的锁边界纪律、MappedFile mmap 定长分段与 offset 命名、ConsumeQueue 20 字节定长索引、ReputMessageService 异步派发、IndexFile 哈希桶、分段删除的粒度陷阱；**进行中** | [进入](https://maowj98.github.io/blog/middleware/rocketmq/) |
 
-**合计 39 篇**（含 Redis 源码连载 7 篇、MySQL 源码连载 7 篇，两大系列均已收官），其中 **Java 专栏 19 篇**为主线深度内容（源码解析 × 13 + 高并发实战 × 6）。
+**合计 40 篇**（Redis 源码连载 7 篇、MySQL 源码连载 7 篇均已收官；RocketMQ 源码连载进行中），其中 **Java 专栏 19 篇**为主线深度内容（源码解析 × 13 + 高并发实战 × 6）。
 
 ### ☕ Java 主线一：Spring / Spring Boot 源码解析（13 篇）
 
@@ -93,7 +94,14 @@
 5. binlog 与两阶段提交——两份日志之间的那场婚姻谈判（redo/binlog 分工与历史割裂、`ordered_commit` 三段流水线与崩溃裁决树「以 binlog 为准」、组提交双流水线、`sync_binlog` × `trx_commit` 九宫格、ROW/STATEMENT/MIXED 源码分岔、binlog 轮转 purge 与 GTID）
 6. 锁与死锁检测——gap lock 撑起的世界与 O(n) 风暴（锁模式兼容矩阵与意向锁、next-key/gap/插入意向锁与 RR 幻读防线、`lock_check_dup` 经典死锁模板、`DeadlockDetector` 等待图与热点行风暴、`deadlock_detect=OFF`+低超时的适用场景、半一致读伏笔回收、死锁日志解读）
 7. 复制与高可用——IO线程、SQL线程与主库断电那一秒（`Binlog_sender` 与 dump 线程、relay log 的 WAL 递归、`LOGICAL_CLOCK` 把锁关系变成并行依赖图、`AFTER_SYNC` vs `BEFORE_SYNC` 的 RPO 分界、GTID 集合运算与位点自愈、自动 failover 三角债与 MGR、系列收官）
-- 下一系列：RocketMQ 源码（消息存储 CommitLog、刷盘与主从、事务消息半机制）
+- 下一系列：RocketMQ 源码（已开更，见下方连载）
+
+### 🔔 RocketMQ 源码连载（进行中，按 weight 顺序跟读）
+
+延续 Redis / MySQL 的「依赖展开方向」编号法：先立存储骨架的坐标系，再逐层放大持久化、消费进度、事务与高可用。
+
+1. 消息存储——CommitLog 把所有队列混写一条文件的那场豪赌（`asyncPutMessage` 的全局锁边界与 SpinLock 降级、MappedFile mmap 定长分段与 offset 命名、BLANK 对齐与魔数恢复、ConsumeQueue 20 字节定长索引、ReputMessageService 异步派发与 `DispatchBehindBytes`、IndexFile 哈希桶、分段删除的粒度陷阱）
+- 计划中的系列顺序：刷盘与复制（RPO 合同）→ ConsumeQueue 与消费进度 → 事务消息与半消息回查 → 定时/延迟与重试 DLQ → 高可用 Dledger 与 NameServer 路由
 
 ### 🛠️ 技术栈与特性
 
@@ -118,7 +126,8 @@ hugo-blog/
 │   ├── vue/{core,engineering}# Vue 3 ×2
 │   └── middleware/          # 中间件源码连载
 │       ├── redis/           # Redis 源码解析 ×7（系列收官）
-│       └── mysql/           # MySQL 源码解析 ×7（系列收官）
+│       ├── mysql/           # MySQL 源码解析 ×7（系列收官）
+│       └── rocketmq/        # RocketMQ 源码解析 ×1（进行中）
 │   ├── about/  archives/     # 关于 / 归档
 ├── themes/devnote/           # 自建主题（layouts / assets）
 ├── layouts/                  # 站点级模板覆盖（archives / index.json）
@@ -130,7 +139,7 @@ hugo-blog/
 <a id="-overview-english"></a>
 ## 🌍 Overview (English)
 
-A **personal technical knowledge base** built with **Hugo** and hosted on **GitHub Pages**, containing **39 structured articles**. The content is organized as a learning path by *language → framework* and *middleware → source-code series* rather than scattered tips, with a strong focus on **Java backend source-code analysis**, **high-concurrency practice**, and two completed middleware source-code series (**Redis ×7, MySQL ×7**).
+A **personal technical knowledge base** built with **Hugo** and hosted on **GitHub Pages**, containing **40 structured articles**. The content is organized as a learning path by *language → framework* and *middleware → source-code series* rather than scattered tips, with a strong focus on **Java backend source-code analysis**, **high-concurrency practice**, and middleware source-code series (**Redis ×7 and MySQL ×7 completed, RocketMQ in progress**).
 
 > 🔗 **Live site:** https://maowj98.github.io/blog/
 
@@ -146,8 +155,9 @@ A **personal technical knowledge base** built with **Hugo** and hosted on **GitH
 | 🖖 **Vue** | Vue 3 core / tooling | 2 | Proxy reactivity + Composition API; Router auth + Pinia + Vite | [open](https://maowj98.github.io/blog/vue/) |
 | ⚡ **Middleware · Redis** | Source-code series | 7 | SDS memory design, dict incremental rehash, skiplist & zset, object system (type/encoding), event loop (ae.c), RDB/AOF persistence, replication (psync / repl_backlog / diskless); series completed | [open](https://maowj98.github.io/blog/middleware/redis/) |
 | 🐬 **Middleware · MySQL** | Source-code series | 7 | A SQL statement's full call chain, the handler engine boundary, InnoDB page/tablespace worldview & buffer-pool LRU midpoint; B+tree lookup, `row_search_mvcc`, table-lookup cost, ICP / MRR / covering index; `trx_t`/ReadView visibility rules, version chains and RC/RR snapshot granularity; redo's pipeline, mtr page atomicity, checkpoint watermark & crash recovery, the 3-level `flush_log_at_trx_commit` RPO contract; binlog & two-phase commit, `ordered_commit` group commit, crash adjudication tree, the `sync_binlog` grid, ROW format & GTID; lock mode compatibility matrix, next-key/gap/insertion-intention locks as RR's phantom-read defense, the O(n) deadlock-detection storm and hotspot-row tuning; replication & HA — `Binlog_sender` pipeline, LOGICAL_CLOCK parallel replay, lossless AFTER_SYNC semi-sync, GTID set arithmetic and the automatic-failover trilemma; **series complete** | [open](https://maowj98.github.io/blog/middleware/mysql/) |
+| 🔔 **Middleware · RocketMQ** | Source-code series | 1 | Storage overview — the contrarian bet of writing all queues into one CommitLog, the lock boundary of `asyncPutMessage` & SpinLock fallback, MappedFile mmap fixed-size segments & offset-naming, ConsumeQueue's 20-byte fixed-length index, async dispatch via ReputMessageService, IndexFile hash buckets, segment-granularity deletion pitfalls; **in progress** | [open](https://maowj98.github.io/blog/middleware/rocketmq/) |
 
-**39 articles total**, of which **19 are the Java track** — the flagship deep-dive content (13 source-code + 6 high-concurrency).
+**40 articles total**, of which **19 are the Java track** — the flagship deep-dive content (13 source-code + 6 high-concurrency).
 
 ### ☕ Java Track 1: Spring / Spring Boot Internals (13)
 
@@ -191,7 +201,14 @@ Same dependency-expansion order as the Redis series: establish the call chain an
 5. Binlog & two-phase commit — the marriage negotiation between two logs (redo vs binlog division, `ordered_commit`'s flush/sync/commit pipeline & group commit, the crash adjudication tree "binlog decides", the `sync_binlog` × `trx_commit` grid, ROW/STATEMENT/MIXED code split, rotation/purge & GTID)
 6. Locks & deadlock detection — the world gap locks hold up and the O(n) storm (lock-mode compatibility matrix & intention locks, next-key/gap/insertion-intention locks as RR's phantom defense, the `lock_check_dup` deadlock template, `DeadlockDetector` wait-graph storm on hotspot rows, `deadlock_detect=OFF` + short timeout trade-off, semi-consistent read payoff, deadlock-log reading order)
 7. Replication & HA — the IO thread, the SQL thread, and the second the master dies (`Binlog_sender` dump pipeline, relay log as recursive WAL, LOGICAL_CLOCK turning lock waits into a parallel-replay dependency graph, AFTER_SYNC vs BEFORE_SYNC as the RPO boundary, GTID set arithmetic & self-healing failover positions, the automatic-failover trilemma & MGR — series finale)
-- Next series: RocketMQ internals (CommitLog storage, flushing & replication, transactional half-message protocol)
+- Next series: RocketMQ internals (see the in-progress series below)
+
+### 🔔 RocketMQ Source-Code Series (in progress, follow by weight)
+
+Same dependency-expansion numbering as the Redis / MySQL series: establish the storage skeleton first, then zoom into durability, consumption progress, transactions and HA.
+
+1. Message storage — the big bet of writing every queue into one CommitLog (the global-lock boundary of `asyncPutMessage` & SpinLock fallback, MappedFile mmap fixed-size segments & offset-naming, BLANK alignment & magic-based recovery, ConsumeQueue's 20-byte fixed-length index, ReputMessageService async dispatch & `DispatchBehindBytes`, IndexFile hash buckets, segment-granularity deletion pitfalls)
+- Planned order: flushing & replication (the RPO contract) → ConsumeQueue & consumer offsets → transactional half-message & check-back → delayed/retry & DLQ → Dledger HA & NameServer routing
 
 ### 🛠️ Tech Stack & Features
 

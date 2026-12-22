@@ -12,11 +12,11 @@ timeZone = 'Asia/Shanghai'
 
 [params]
   author = '博主'
-  description = 'Java / Python / Go / Vue 技术知识体系笔记 · 中间件（Redis / MySQL）源码连载'
+  description = 'Java / Python / Go / Vue 技术知识体系笔记 · 中间件（Redis / MySQL / RocketMQ）源码连载'
   since = 2026
   showReadingTime = true
   showToc = true
-  keywords = 'Java,Spring,SpringBoot,SpringCloud,Python,Django,Flask,Golang,Gin,Echo,Vue,Redis,MySQL,InnoDB,源码解析'
+  keywords = 'Java,Spring,SpringBoot,SpringCloud,Python,Django,Flask,Golang,Gin,Echo,Vue,Redis,MySQL,InnoDB,RocketMQ,CommitLog,源码解析'
   # 知识体系的顶层目录（同时也是首页/归档/搜索的取材范围）
   knowledgeSections = ['java', 'python', 'golang', 'vue', 'middleware']
 
